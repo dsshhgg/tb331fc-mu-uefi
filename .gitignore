@@ -1,0 +1,6 @@
+*.img
+*.bin
+*.o
+*.log
+*.mp4
+__pycache__/
