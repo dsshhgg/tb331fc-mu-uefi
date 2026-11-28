@@ -1,16 +1,17 @@
 # SHA-256 of files published in this repository (sha256sum format).
 # Line endings are LF as stored by git; hashes are of the committed bytes.
+# Updated 2026-11-28: v13/v14 timeline correction in docs/BINARIES.md, docs/EVIDENCE.md, docs/UEFI-STATUS.md.
 b04b797ee6f27afeb3dd643e5ee419a44caf20b51ffc4d0056f59cdd3079e5f8  .gitignore
 26f7319a12e4056a339cca31de68477f5defc065b2489a494393bcaad90eb77b  README.md
 6eda52b7886ee3a250dd4a7fa70f7a2e3c61367a41ba941727d4e48da2048ea9  address-probe.S
 d95aae32e9f0e697deaf631387bf08647b299c97e442b2e3bd3667642a9bd59f  build.py
 bb2b6cd4ea425d472e06e51d3825a1498adc826d4331b5ad595e9d72d37e9aa3  wide-probe-draft.S
-37dbf30086d7a4a67c340de0c58aab3a67a094986295613c32c47ae127cf0293  docs/BINARIES.md
-ca7034149f9c2973f5c67e563e7bf2451a417d1cb2603c9bf0648cbbf1e8bb5a  docs/EVIDENCE.md
+219039221a78a855da1968d4b717dd9528a9ee000fdc72f7634e70a08c1969dd  docs/BINARIES.md
+64d81808aad191e26ccfcb20dc243dc7c825a63e49f4b7978e0ebebb8f6e3edd  docs/EVIDENCE.md
 09fbf7309435e4c897ec1966e078c62f4730d652ed5737e8e3e1de73a47dd91f  docs/HANDOFF.md
 e318e8fa0268c8dd68f4e74c87bd99facf14c1c4b19901d68526bc15221d3a7f  docs/INPUTS.md
 18583cb66d246568194451c0bbb6db10121c93c4484d35bc3f514eb33539c513  docs/TEST-PLAN.md
-47100d310a12a9b13c57fcd001851e14d28b27c0bebb4f785c992043c4e7541b  docs/UEFI-STATUS.md
+b77214408f3727bfa874276111872985d3b6aefec2295e2e94f56100d5fcee9c  docs/UEFI-STATUS.md
 0ae5e6e27ea0659aec25b60b623aa18bf719cd3f472b30f6b12d0d0101356379  docs/WINDOW.md
 872cd4a996781b894ad9c746baa15844bc5d670c0452344cd70b7daa7bdbee2b  handoff/README.md
 23d20e8f51a33bc5274c03b3c558eec7b05f47a2eb3561ad59065ec4100f26ac  handoff/build.py
