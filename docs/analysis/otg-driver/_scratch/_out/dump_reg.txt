@@ -1,0 +1,151 @@
+### sc8960x_dump_register: 150 instructions
+   6620:	paciasp
+   6624:	sub	sp, sp, #0xd0
+   6628:	str	x30, [x18], #8
+   662c:	stp	x29, x30, [sp, #160]
+   6630:	add	x29, sp, #0xa0
+   6634:	str	x21, [sp, #176]
+   6638:	stp	x20, x19, [sp, #192]
+   663c:	mrs	x8, sp_el0
+   6640:	ldr	x8, [x8, #1504]
+   6644:	stur	x8, [x29, #-8]
+   6648:	stur	wzr, [x29, #-76]
+   664c:	stp	xzr, xzr, [x29, #-24]
+   6650:	stp	xzr, xzr, [x29, #-40]
+   6654:	stp	xzr, xzr, [x29, #-56]
+   6658:	stp	xzr, xzr, [x29, #-72]
+   665c:	cbnz	x0, 6690 <sc8960x_dump_register+0x70>
+   6660:	mrs	x8, sp_el0
+   6664:	ldr	x8, [x8, #1504]
+   6668:	ldur	x9, [x29, #-8]
+   666c:	cmp	x8, x9
+   6670:	b.ne	6744 <sc8960x_dump_register+0x124>  // b.any
+   6674:	ldp	x20, x19, [sp, #192]
+   6678:	ldp	x29, x30, [sp, #160]
+   667c:	ldr	x21, [sp, #176]
+   6680:	ldr	x30, [x18, #-8]!
+   6684:	add	sp, sp, #0xd0
+   6688:	autiasp
+   668c:	ret
+   6690:	mov	x19, x0
+   6694:	mov	x20, xzr
+   6698:	sub	x21, x29, #0x48
+   669c:	ldr	x0, [x19, #16]
+   66a0:	sub	x2, x29, #0x4c
+   66a4:	mov	w1, w20
+   66a8:	bl	0 <regmap_read>                                         ; regmap_read+0x0
+   66ac:	cbnz	w0, 6728 <sc8960x_dump_register+0x108>
+   66b0:	ldur	w8, [x29, #-76]
+   66b4:	str	w8, [x21, x20, lsl #2]
+   66b8:	add	x20, x20, #0x1
+   66bc:	cmp	x20, #0xf
+   66c0:	b.ne	669c <sc8960x_dump_register+0x7c>  // b.any
+   66c4:	ldp	w3, w4, [x29, #-72]
+   66c8:	ldp	w5, w6, [x29, #-64]
+   66cc:	ldp	w7, w8, [x29, #-56]
+   66d0:	ldp	w9, w10, [x29, #-48]
+   66d4:	ldp	w11, w12, [x29, #-40]
+   66d8:	ldp	w13, w14, [x29, #-32]
+   66dc:	ldp	w15, w16, [x29, #-24]
+   66e0:	adrp	x1, 0 <__cfi_check>                                   ; .rodata+0x16
+   66e4:	adrp	x2, 0 <__cfi_check>                                   ; .rodata+0x1
+   66e8:	ldr	x0, [x19]
+   66ec:	add	x1, x1, #0x0                                           ; .rodata+0x16
+   66f0:	ldur	w17, [x29, #-16]
+   66f4:	add	x2, x2, #0x0                                           ; .rodata+0x1
+   66f8:	str	w16, [sp, #64]
+   66fc:	str	w15, [sp, #56]
+   6700:	str	w17, [sp, #72]
+   6704:	str	w14, [sp, #48]
+   6708:	str	w13, [sp, #40]
+   670c:	str	w12, [sp, #32]
+   6710:	str	w11, [sp, #24]
+   6714:	str	w10, [sp, #16]
+   6718:	str	w9, [sp, #8]
+   671c:	str	w8, [sp]
+   6720:	bl	0 <_dev_info>                                           ; _dev_info+0x0
+   6724:	b	6660 <sc8960x_dump_register+0x40>
+   6728:	adrp	x1, 0 <__cfi_check>                                   ; .rodata+0xc
+   672c:	mov	w3, w0
+   6730:	ldr	x0, [x19]
+   6734:	add	x1, x1, #0x0                                           ; .rodata+0xc
+   6738:	mov	w2, w20
+   673c:	bl	0 <_dev_err>                                            ; _dev_err+0x0
+   6740:	b	6660 <sc8960x_dump_register+0x40>
+   6744:	bl	0 <__stack_chk_fail>                                    ; __stack_chk_fail+0x0
+   
+   6748:	paciasp
+   674c:	sub	sp, sp, #0xd0
+   6750:	str	x30, [x18], #8
+   6754:	stp	x29, x30, [sp, #160]
+   6758:	add	x29, sp, #0xa0
+   675c:	str	x21, [sp, #176]
+   6760:	stp	x20, x19, [sp, #192]
+   6764:	mrs	x8, sp_el0
+   6768:	ldr	x8, [x8, #1504]
+   676c:	stur	x8, [x29, #-8]
+   6770:	stur	wzr, [x29, #-76]
+   6774:	stp	xzr, xzr, [x29, #-24]
+   6778:	stp	xzr, xzr, [x29, #-40]
+   677c:	stp	xzr, xzr, [x29, #-56]
+   6780:	stp	xzr, xzr, [x29, #-72]
+   6784:	cbnz	x0, 67b8 <sc8960x_dump_register_slave+0x70>
+   6788:	mrs	x8, sp_el0
+   678c:	ldr	x8, [x8, #1504]
+   6790:	ldur	x9, [x29, #-8]
+   6794:	cmp	x8, x9
+   6798:	b.ne	686c <sc8960x_dump_register_slave+0x124>  // b.any
+   679c:	ldp	x20, x19, [sp, #192]
+   67a0:	ldp	x29, x30, [sp, #160]
+   67a4:	ldr	x21, [sp, #176]
+   67a8:	ldr	x30, [x18, #-8]!
+   67ac:	add	sp, sp, #0xd0
+   67b0:	autiasp
+   67b4:	ret
+   67b8:	mov	x19, x0
+   67bc:	mov	x20, xzr
+   67c0:	sub	x21, x29, #0x48
+   67c4:	ldr	x0, [x19, #16]
+   67c8:	sub	x2, x29, #0x4c
+   67cc:	mov	w1, w20
+   67d0:	bl	0 <regmap_read>                                         ; regmap_read+0x0
+   67d4:	cbnz	w0, 6850 <sc8960x_dump_register_slave+0x108>
+   67d8:	ldur	w8, [x29, #-76]
+   67dc:	str	w8, [x21, x20, lsl #2]
+   67e0:	add	x20, x20, #0x1
+   67e4:	cmp	x20, #0xf
+   67e8:	b.ne	67c4 <sc8960x_dump_register_slave+0x7c>  // b.any
+   67ec:	ldp	w3, w4, [x29, #-72]
+   67f0:	ldp	w5, w6, [x29, #-64]
+   67f4:	ldp	w7, w8, [x29, #-56]
+   67f8:	ldp	w9, w10, [x29, #-48]
+   67fc:	ldp	w11, w12, [x29, #-40]
+   6800:	ldp	w13, w14, [x29, #-32]
+   6804:	ldp	w15, w16, [x29, #-24]
+   6808:	adrp	x1, 0 <__cfi_check>                                   ; .rodata+0x16
+   680c:	adrp	x2, 0 <__cfi_check>
+   6810:	ldr	x0, [x19]
+   6814:	add	x1, x1, #0x0                                           ; .rodata+0x16
+   6818:	ldur	w17, [x29, #-16]
+   681c:	add	x2, x2, #0x0
+   6820:	str	w16, [sp, #64]
+   6824:	str	w15, [sp, #56]
+   6828:	str	w17, [sp, #72]
+   682c:	str	w14, [sp, #48]
+   6830:	str	w13, [sp, #40]
+   6834:	str	w12, [sp, #32]
+   6838:	str	w11, [sp, #24]
+   683c:	str	w10, [sp, #16]
+   6840:	str	w9, [sp, #8]
+   6844:	str	w8, [sp]
+   6848:	bl	0 <_dev_info>                                           ; _dev_info+0x0
+   684c:	b	6788 <sc8960x_dump_register_slave+0x40>
+   6850:	adrp	x1, 0 <__cfi_check>                                   ; .rodata+0x5
+   6854:	mov	w3, w0
+   6858:	ldr	x0, [x19]
+   685c:	add	x1, x1, #0x0                                           ; .rodata+0x5
+   6860:	mov	w2, w20
+   6864:	bl	0 <_dev_err>                                            ; _dev_err+0x0
+   6868:	b	6788 <sc8960x_dump_register_slave+0x40>
+   686c:	bl	0 <__stack_chk_fail>                                    ; __stack_chk_fail+0x0
+   

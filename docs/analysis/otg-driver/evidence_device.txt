@@ -1,0 +1,142 @@
+##### 1. i2c device inventory #####
+0-0008 name=i2c-pmic compat=qcom,i2c-pmic reg=00000008
+0-0009 name=i2c-pmic compat=qcom,i2c-pmic reg=00000009
+0-0011 name=bkl-bl compat=bkl,bkl-bl reg=00000011
+0-0028 name=sn-nci compat=qcom,sn-nci reg=00000028
+0-0034 name=aw883xx_smartpa compat=awinic,aw883xx_smartpa reg=00000034
+0-0035 name=aw883xx_smartpa compat=awinic,aw883xx_smartpa reg=00000035
+0-0042 name=fsa4480-i2c compat=qcom,fsa4480-i2c reg=00000042
+0-006b name=sc89601d_slave compat=southchip,sc89601d_slaveupm,upm6910d_slave reg=0000006b
+1-0034 name=aw883xx_smartpa compat=awinic,aw883xx_smartpa reg=00000034
+1-0035 name=aw883xx_smartpa compat=awinic,aw883xx_smartpa reg=00000035
+1-0055 name=mm8013c10 compat=mm8013c10 reg=00000055
+1-006b name=sc89601d compat=southchip,sc89601dupm,upm6910d reg=0000006b
+2-0022 name=aw35615 compat=awinic,aw35615 reg=00000022
+2-004e name=rt1711h compat=richtek,rt1711h reg=0000004e
+
+##### 2. GENI SE nodes (reg base, status, clocks) #####
+NODE i2c@4a80000 reg=04a8000000004000 status=disabled
+NODE i2c@4a84000 reg=04a8400000004000 status=ok
+NODE i2c@4a88000 reg=04a8800000004000 status=okay
+NODE i2c@4a94000 reg=04a9400000004000 status=ok
+
+##### 3. SC89601D master (i2c-1 0x6b) DT properties #####
+  sc8960x,auto-dpdm-en=<00000000>
+  sc8960x,charge-timer=<00000001>
+  sc8960x,charger_name=<62626300>
+  sc8960x,en-chg-saft-timer=<00000001>
+  sc8960x,en-termination=<00000001>
+  sc8960x,iboost=<00000001>
+  sc8960x,iindpm-int-mask=<00000001>
+  sc8960x,intr_gpio=<000000820000002400000000>
+  sc8960x,ipre-chg=<00000002>
+  sc8960x,itermination=<00000002>
+  sc8960x,ntc-pin-dis=<00000001>
+  sc8960x,pfm-dis=<00000000>
+  sc8960x,top-off-timer=<00000000>
+  sc8960x,vac-ovp=<00000003>
+  sc8960x,vbat-low-otg=<00000000>
+  sc8960x,vbat-volt=<00000054>
+  sc8960x,vboost=<0000000c>
+  sc8960x,vindpm-int-mask=<00000001>
+  sc8960x,vindpm-track=<00000000>
+  sc8960x,vpre-to-cc=<00000000>
+  sc8960x,vrechg-volt=<00000001>
+  sc8960x,vsys-min=<00000005>
+  sc8960x,wdt-timer=<00000000>
+
+##### 4. SC89601D slave (i2c-0 0x6b) DT properties #####
+  sc8960x,auto-dpdm-en=<00000000>
+  sc8960x,ce_gpio=<000000820000004b00000000>
+  sc8960x,charge-timer=<00000001>
+  sc8960x,charger_name=<62626100>
+  sc8960x,en-chg-saft-timer=<00000001>
+  sc8960x,en-termination=<00000001>
+  sc8960x,iboost=<00000001>
+  sc8960x,iindpm-int-mask=<00000001>
+  sc8960x,intr_gpio=<000000820000005400000000>
+  sc8960x,ipre-chg=<00000002>
+  sc8960x,itermination=<00000002>
+  sc8960x,ntc-pin-dis=<00000001>
+  sc8960x,pfm-dis=<00000000>
+  sc8960x,top-off-timer=<00000000>
+  sc8960x,vac-ovp=<00000003>
+  sc8960x,vbat-low-otg=<00000000>
+  sc8960x,vbat-volt=<00000054>
+  sc8960x,vboost=<0000000c>
+  sc8960x,vindpm-int-mask=<00000001>
+  sc8960x,vindpm-track=<00000001>
+  sc8960x,vpre-to-cc=<00000000>
+  sc8960x,vrechg-volt=<00000000>
+  sc8960x,vsys-min=<00000005>
+  sc8960x,wdt-timer=<00000000>
+  upm,ce_gpio=<000000820000004b00000000>
+  upm,charger_name=<62626100>
+  upm,intr_gpio=<000000820000005400000000>
+  upm,upm6910,boost-current=<000004b0>
+  upm,upm6910,boost-voltage=<00001388>
+  upm,upm6910,precharge-current=<000000b4>
+  upm,upm6910,termination-current=<000000b4>
+  upm,upm6910,usb-ichg=<000007d0>
+  upm,upm6910,usb-ilim=<000007d0>
+  upm,upm6910,usb-vlim=<0000125c>
+  upm,upm6910,usb-vreg=<00001130>
+  upm,upm6910,vac-ovp-threshold=<000036b0>
+
+##### 5. FSA4480 node #####
+
+##### 6. RT1711H + AW35615 nodes #####
+NODE rt1711h@4e
+  #io-channel-cells=<00000001>
+  compatible=<7269636874656b2c7274313731316800>
+  name=<7274313731316800>
+  phandle=<00000320>
+  reg=<0000004e>
+  rt-tcpc,name=<747970655f635f706f72743000>
+  rt-tcpc,role_def=<00000005>
+  rt-tcpc,rp_level=<00000000>
+  rt-tcpc,vconn_supply=<00000001>
+  rt1711pd,intr_gpio=<000000820000005d00000000>
+  rt1711pd,intr_gpio_num=<0000005d>
+  status=<6f6b00>
+  tcpc-dual,supported_modes=<00000000>
+NODE aw35615@22
+  aw35615,snk_pdo_cur=<000007d0>
+  aw35615,snk_pdo_size=<00000001>
+  aw35615,snk_pdo_vol=<00002328>
+  aw35615,snk_tog_time=<00000038>
+  aw35615,src_pdo_cur=<000003e8>
+  aw35615,src_pdo_size=<00000001>
+  aw35615,src_pdo_vol=<00001388>
+  aw35615,src_tog_time=<00000024>
+  awinic,int_n=<000000820000005d00000000>
+  compatible=<6177696e69632c6177333536313500>
+  name=<6177333536313500>
+  phandle=<00000321>
+  reg=<00000022>
+  status=<6f6b617900>
+
+##### 7. pin groups (mux/config) #####
+SE1 mux.function=qup1 mux.pins=gpio4gpio5 drive=00000002 bias_disable=yes
+SE2 mux.function=qup2 mux.pins=gpio6gpio7 drive=00000002 bias_disable=yes
+SE5 mux.function=qup5 mux.pins=gpio14gpio15 drive=00000002 bias_disable=yes
+
+##### 8. charger turn-on groups (CE / INT gpios) #####
+main_chg_int_default pins=gpio36 function=gpio
+slave_chg_ce_default pins=gpio75 function=gpio
+slave_chg_int_default pins=gpio84 function=gpio
+rt1711h_int_n pins=gpio93 function=gpio
+
+##### 9. live register values (regmap debugfs, read-only) #####
+--- 1-006b name=sc8960x-charger
+0: 0e
+--- 0-006b name=sc8960x-charger
+0: 0a
+
+##### 10. live power_supply / typec state #####
+usb/online=1
+usb/present=1
+usb/voltage_now=4635822
+usb/current_max=2000000
+typec data_role=host [device] power_role=source [sink]
+Unknown SDP [CDP] DCP ACA C PD PD_DRP PD_PPS BrickID

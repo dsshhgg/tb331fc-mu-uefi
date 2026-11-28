@@ -1,0 +1,63 @@
+﻿
+Windows Boot Manager
+--------------------
+identifier              {bootmgr}
+description             Windows Boot Manager
+locale                  en-US
+inherit                 {globalsettings}
+default                 {default}
+displayorder            {default}
+timeout                 5
+
+Windows Boot Loader
+-------------------
+identifier              {default}
+device                  ramdisk=[boot]\sources\boot.wim,{7619dcc8-fafe-11d9-b411-000476eba25f}
+path                    \windows\system32\boot\winload.efi
+description             WinPE ARM64 (M3 boot test)
+locale                  en-US
+inherit                 {bootloadersettings}
+osdevice                ramdisk=[boot]\sources\boot.wim,{7619dcc8-fafe-11d9-b411-000476eba25f}
+systemroot              \windows
+bootmenupolicy          Standard
+detecthal               Yes
+winpe                   Yes
+ems                     No
+
+EMS Settings
+------------
+identifier              {emssettings}
+bootems                 No
+
+Debugger Settings
+-----------------
+identifier              {dbgsettings}
+debugtype               Serial
+debugport               1
+baudrate                115200
+
+Global Settings
+---------------
+identifier              {globalsettings}
+inherit                 {dbgsettings}
+                        {emssettings}
+
+Boot Loader Settings
+--------------------
+identifier              {bootloadersettings}
+inherit                 {globalsettings}
+                        {hypervisorsettings}
+
+Hypervisor Settings
+-------------------
+identifier              {hypervisorsettings}
+description             Hypervisor Settings
+hypervisordebugtype     Serial
+hypervisordebugport     1
+hypervisorbaudrate      115200
+
+Device options
+--------------
+identifier              {7619dcc8-fafe-11d9-b411-000476eba25f}
+ramdisksdidevice        boot
+ramdisksdipath          \boot\boot.sdi

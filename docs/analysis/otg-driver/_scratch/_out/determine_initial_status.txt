@@ -1,0 +1,21 @@
+### determine_initial_status (20 insns)
+   43f0:	paciasp                                             
+   43f4:	str	x30, [x18], #8                                  
+   43f8:	stp	x29, x30, [sp, #-32]!                           
+   43fc:	str	x19, [sp, #16]                                  
+   4400:	mov	x29, sp                                         
+   4404:	mov	x19, x0                                         
+   4408:	bl	0 <__cfi_check>                                  
+   440c:	mov	x0, x19                                         
+   4410:	mov	w1, #0x1                   	// #1                ; imm 0x0x1
+   4414:	bl	0 <__cfi_check>                                  
+   4418:	mov	x0, x19                                         
+   441c:	bl	0 <__cfi_check>                                  
+   4420:	mov	x1, x19                                         
+   4424:	bl	6c74 <sc8960x_irq_handler.70ce279a7c2d98af01179d3bed08f140> ; sc8960x_irq_handler.70ce279a7c2d98af01179d3bed08f140
+   4428:	ldr	x19, [sp, #16]                                  
+   442c:	ldp	x29, x30, [sp], #32                             
+   4430:	ldr	x30, [x18, #-8]!                                
+   4434:	autiasp                                             
+   4438:	ret                                                 
+                                                             

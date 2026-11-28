@@ -1,0 +1,92 @@
+{
+  "package": "v8-public-handoff",
+  "generated_utc": "2026-11-28T14:52:00Z",
+  "published": false,
+  "network_write": false,
+  "device_ops": false,
+  "v8_image": {
+    "path": "D:/uefi_boot_b_release_v8.img",
+    "bytes": 3153920,
+    "sha256": "c30a651f3265dfd589442fdef447e5496dc1217e0ca84f10a2cb4d7d8612eea5",
+    "embedded_fd_sha256": "7ba915d89bee08f2d7263ca22943a978a7f30043e762989ed74aac6d0a8b6818",
+    "embedded_fvmain_sha256": "87b7e1e61cb10d1f30106cb1ced1cad661aa5c90778de20912af6cb72867b342",
+    "reproducible_from_overlay_head": false,
+    "distribution": "excluded"
+  },
+  "sources": {
+    "overlay": {
+      "path": "E:/rom/TB331FC_UEFI/tb331fc_overlay",
+      "branch": "main",
+      "head": "743f0f142525f342e7a9c1021a40f366ed7e9291",
+      "authors": ["LzwPluto <3261885184@qq.com>"],
+      "commits": 2,
+      "remote": null,
+      "license_file": null,
+      "uncommitted": [
+        "Platforms/Lenovo/tb331fcPkg/Library/MemoryMapLib/MemoryMapLib.c"
+      ]
+    },
+    "mu_silicium": {
+      "path": "E:/rom/TB331FC_UEFI/Mu-Silicium",
+      "head": "30cadfb43a8c2a234117a5503ca5b5c0058116c1",
+      "head_date": "2026-11-25T14:50:34Z",
+      "remote": "https://github.com/Project-Silicium/Mu-Silicium.git",
+      "license": "BSD-2-Clause-Patent (multi-copyright, 1920 B)",
+      "submodule_pins": {
+        "Binaries": "f878f9911485d6060620a08c098f25e8dd0de1324",
+        "Mu_Basecore": "c96049e1353260dadb7477a5ab70dec868db6c65",
+        "Silicium-ACPI": "f798933508a8750e75af3ea65ad63424fa8da0ac"
+      },
+      "note": "Platforms/Lenovo/tb331fcPkg here is the OLD Nov-21 baseline, NOT the overlay version"
+    }
+  },
+  "candidates": {
+    "A_direct": [
+      {"path": "README.md", "bytes": 1940, "sha256": "7951ce723bd3252426fbce967290fd91075cd0b3f9c453b39c83af19a092e4ed"},
+      {"path": ".gitignore", "bytes": 46, "sha256": "dbb35fcd6a397ecb07708b04c9af877a1f7ddff07ec8f9768027cb1867d9d1e8"},
+      {"path": "Resources/Configs/tb331fc.toml", "bytes": 386, "sha256": "7de0262551cf630a1c4707580bf183153d8c0220453ab4568745bc478c90add4"},
+      {"path": "scripts/verify_boot_img.py", "bytes": 2352, "sha256": "b93010a526722ad4f0926c74b112ee1a3f7ba91c5787c531e5b7ba587b4fa650"},
+      {"path": "Platforms/Lenovo/tb331fcPkg/DeviceBuild.py", "bytes": 8037, "sha256": "eaf3dcc9cabe3cf5e01c979ee76eac37bcaf91042d6f92ab696820b45f19a7fb"},
+      {"path": "Platforms/Lenovo/tb331fcPkg/tb331fc.dec", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},
+      {"path": "Platforms/Lenovo/tb331fcPkg/tb331fc.dsc", "bytes": 2445, "sha256": "5aba033c7aed5b04740f4de4a08ea229ea740a7a4da8a6329112979777da7855"},
+      {"path": "Platforms/Lenovo/tb331fcPkg/tb331fc.fdf", "bytes": 2168, "sha256": "df73953e3e76c735620563785c5dc06e1444b27278dc1b07ca5c8941a6519706"},
+      {"path": "Platforms/Lenovo/tb331fcPkg/Include/APRIORI.inc", "bytes": 4733, "sha256": "f4f853ced7c8c5346e1300a74fc0329c3f2a529e09b802356ea736b6a72f28f2"},
+      {"path": "Platforms/Lenovo/tb331fcPkg/Include/DXE.inc", "bytes": 4712, "sha256": "c53f7890870ded520b0eb6820030badd6360cb51650f208af5c518396d3f1e93"},
+      {"path": "Platforms/Lenovo/tb331fcPkg/Include/RAW.inc", "bytes": 623, "sha256": "2a294fe76d61b19eb5db05382713298c3be37f120a8678e4463d917527f29f5d"},
+      {"path": "Platforms/Lenovo/tb331fcPkg/Library/ConfigurationMapLib/ConfigurationMapLib.c", "bytes": 1507, "sha256": "d5ae53dcd551d6e209dccf8f253271683126c847dcfddcd85a0d04c319156b4c"},
+      {"path": "Platforms/Lenovo/tb331fcPkg/Library/ConfigurationMapLib/ConfigurationMapLib.inf", "bytes": 406, "sha256": "d43514ac5ee1f0758fe3bec0e73c5ff2f4f9b31e0d3546377c54e9214cc6a7b7"},
+      {"path": "Platforms/Lenovo/tb331fcPkg/Library/MemoryMapLib/MemoryMapLib.c", "bytes": 6279, "sha256": "9410488c1b9a5045d245ecf715ceb792aa130b9314dc15e7239d60a66b521272"},
+      {"path": "Platforms/Lenovo/tb331fcPkg/Library/MemoryMapLib/MemoryMapLib.inf", "bytes": 413, "sha256": "159424f05f845ecb993029636bd30ac167784697855a654bf95c7a202a3378ae"}
+    ],
+    "B_needs_scrub": [
+      {"path": "scripts/pack_v4_uncompressed.py", "bytes": 1370, "sha256": "bb0eaf0f6f2018bfe1f2e7bc7d78541e6d4f6fdd678fca0c8fa78b1a1a2f5359", "blocker": "5 local absolute paths + external mkv4.py dependency"},
+      {"path": ".github/workflows/build_uefi.yml", "bytes": 3002, "sha256": "701aee9f54e56ce1f7ce575a63c362d3c7c3b52dfe253b3bc71a48d4859b62f5", "blocker": "upstream Mu-Silicium not pinned; copies OEM Binaries"}
+    ]
+  },
+  "candidate_totals": {"files": 17, "bytes": 40419},
+  "excluded": [
+    {"glob": "Binaries/tb331fc/**/*.efi", "count": 42, "reason": "Qualcomm proprietary OEM EFI extracted from device xbl.elf; no redistribution license"},
+    {"glob": "Binaries/tb331fc/**/*.inf", "count": 41, "reason": "INF wrappers around the OEM EFI"},
+    {"glob": "Binaries/tb331fc/**/*.depex", "count": 35, "reason": "OEM dependency expressions"},
+    {"glob": "Binaries/tb331fc/RawFiles/*", "count": 4, "reason": "OEM configuration data (charger/battery/secpartition)"},
+    {"glob": "Binaries/tb331fc/QcomPkg/Drivers/ClockDxe/ClockDxe.patched.efi", "count": 1, "reason": "modified OEM binary (0x3244 b.cc->nop); OEM + third-party modification"},
+    {"glob": "D:/uefi_boot_b_release_v8.img", "count": 1, "reason": "task requires excluding the v8 binary"},
+    {"glob": "Mu-Silicium/** (incl. Binaries submodule)", "count": null, "reason": "upstream third-party tree; publish pin/URL only"}
+  ],
+  "blockers_before_publish": [
+    "overlay repo has no LICENSE file",
+    "scripts/pack_v4_uncompressed.py contains 5 local absolute paths",
+    "CI workflow does not pin Mu-Silicium commit",
+    "8 files lack copyright header / SPDX",
+    "README says 1200x1920 while tb331fc.dsc says 2000",
+    "v8 is not byte-reproducible from any local build output",
+    "Binaries/tb331fc (122 OEM files) must be replaced by a 'bring your own' instruction"
+  ],
+  "verification": {
+    "script": "verify_handoff.py",
+    "result": "PASS",
+    "candidates_ok": 17,
+    "leaks_outside_B": 0,
+    "v8_hash_match": true
+  }
+}

@@ -1,0 +1,362 @@
+[
+  {
+    "i": 0,
+    "guid": "d6a2cb7f-6a18-4e2f-b43b-9920a733700a",
+    "name": "DxeCore"
+  },
+  {
+    "i": 1,
+    "guid": "80cf7257-87ab-47f9-a3fe-d50b76d89541",
+    "name": "PcdDxe"
+  },
+  {
+    "i": 2,
+    "guid": "90a49afd-422f-08ae-9611-e788d3804845",
+    "name": "EnvDxe"
+  },
+  {
+    "i": 3,
+    "guid": "d93ce3d8-a7eb-4730-8c8e-cc466a9ecc3c",
+    "name": "ReportStatusCodeRouterRuntimeDxe"
+  },
+  {
+    "i": 4,
+    "guid": "6c2004ef-4e0e-4be4-b14c-340eb4aa5891",
+    "name": "StatusCodeHandlerRuntimeDxe"
+  },
+  {
+    "i": 5,
+    "guid": "b601f8c4-43b7-4784-95b1-f4226cb40cee",
+    "name": "RuntimeDxe"
+  },
+  {
+    "i": 6,
+    "guid": "b8d9777e-d72a-451f-9bdb-bafb52a68415",
+    "name": "ArmCpuDxe"
+  },
+  {
+    "i": 7,
+    "guid": "de371f7c-dec4-4d21-adf1-593abcc15882",
+    "name": "ArmGicDxe"
+  },
+  {
+    "i": 8,
+    "guid": "4c6e0267-c77d-410d-8100-1495911a989d",
+    "name": "MetronomeDxe"
+  },
+  {
+    "i": 9,
+    "guid": "49ea041e-6752-42ca-b0b1-7344fe2546b7",
+    "name": "ArmTimerDxe"
+  },
+  {
+    "i": 10,
+    "guid": "f541d663-4a48-40aa-aabf-ff158ccae34c",
+    "name": "SmemDxe"
+  },
+  {
+    "i": 11,
+    "guid": "8e9bd160-b184-11df-94e2-0800200c9a66",
+    "name": "DALSys"
+  },
+  {
+    "i": 12,
+    "guid": "af9763a2-033b-4109-8e17-56a98d380c92",
+    "name": "HWIODxeDriver"
+  },
+  {
+    "i": 13,
+    "guid": "10e193df-9966-44e7-b17c-59dd831e20fc",
+    "name": ""
+  },
+  {
+    "i": 14,
+    "guid": "b105211b-bbbd-4add-a3b0-d1cf4a52154c",
+    "name": ""
+  },
+  {
+    "i": 15,
+    "guid": "9a00771f-36d4-4dd5-8916-c48ed9b16b86",
+    "name": ""
+  },
+  {
+    "i": 16,
+    "guid": "7942a7eb-b7d5-4e2e-b908-831e4de55b58",
+    "name": ""
+  },
+  {
+    "i": 17,
+    "guid": "e43128a8-8692-42b6-8afa-676158578d18",
+    "name": ""
+  },
+  {
+    "i": 18,
+    "guid": "cb29f4d1-7f37-4692-a416-93e82e219711",
+    "name": ""
+  },
+  {
+    "i": 19,
+    "guid": "8bd3b475-401a-4b0b-9315-edee61a1eae5",
+    "name": ""
+  },
+  {
+    "i": 20,
+    "guid": "4db5dea6-5302-4d1a-8a82-677a683b0d29",
+    "name": ""
+  },
+  {
+    "i": 21,
+    "guid": "9c1eb71f-dd6c-4ed5-9f6a-5cc0ca789f16",
+    "name": ""
+  },
+  {
+    "i": 22,
+    "guid": "2d7a83e3-e343-4ffb-9109-631f2ee11694",
+    "name": ""
+  },
+  {
+    "i": 23,
+    "guid": "6b38f7b4-ad98-40e9-9093-aca2b5a253c4",
+    "name": "DiskIoDxe"
+  },
+  {
+    "i": 24,
+    "guid": "1fa1f39e-feff-4aae-bd7b-38a070a3b609",
+    "name": "PartitionDxe"
+  },
+  {
+    "i": 25,
+    "guid": "cd3bafb6-50fb-4fe8-8e4e-ab74d2c1a600",
+    "name": ""
+  },
+  {
+    "i": 26,
+    "guid": "f10f76db-42c1-533f-34a8-69be24653110",
+    "name": ""
+  },
+  {
+    "i": 27,
+    "guid": "0d35cd8e-97ea-4f9a-96af-0f0d89f76567",
+    "name": "UFSDxe"
+  },
+  {
+    "i": 28,
+    "guid": "961578fe-b6b7-44c3-af35-6bc705cd2b1f",
+    "name": "EnhancedFatDxe"
+  },
+  {
+    "i": 29,
+    "guid": "6925fad3-e243-4b69-ad61-3f978c8abc60",
+    "name": ""
+  },
+  {
+    "i": 30,
+    "guid": "cbd2e4d5-7068-4ff5-b462-9822b4ad8d60",
+    "name": ""
+  },
+  {
+    "i": 31,
+    "guid": "8681cc5a-0df6-441e-b4b8-e915c538f067",
+    "name": ""
+  },
+  {
+    "i": 32,
+    "guid": "2a7b4bef-80cd-49e1-b473-374ba4d673fc",
+    "name": ""
+  },
+  {
+    "i": 33,
+    "guid": "4b28e4c7-ff36-4e10-93cf-a82159e777c5",
+    "name": ""
+  },
+  {
+    "i": 34,
+    "guid": "5776232e-082d-4b75-9a0e-fe1d13f7a5d9",
+    "name": ""
+  },
+  {
+    "i": 35,
+    "guid": "1d317734-4083-47c6-83ea-e3a42f2a6bff",
+    "name": ""
+  },
+  {
+    "i": 36,
+    "guid": "f099d67f-71ae-4c36-b2a3-dceb0eb2b7d8",
+    "name": ""
+  },
+  {
+    "i": 37,
+    "guid": "f80697e9-7fd6-4665-8646-88e33ef71dfc",
+    "name": ""
+  },
+  {
+    "i": 38,
+    "guid": "fcabe6a7-7953-4a84-b7ec-d29e89b62e87",
+    "name": ""
+  },
+  {
+    "i": 39,
+    "guid": "b336f62d-4135-4a55-ae4e-4971bbf0885d",
+    "name": ""
+  },
+  {
+    "i": 40,
+    "guid": "79e4a61c-ed73-4312-94fe-e3e7563362a9",
+    "name": ""
+  },
+  {
+    "i": 41,
+    "guid": "9b680fce-ad6b-4f3a-b60b-f59899003443",
+    "name": ""
+  },
+  {
+    "i": 42,
+    "guid": "42857f0a-13f2-4b21-8a23-53d3f714b840",
+    "name": ""
+  },
+  {
+    "i": 43,
+    "guid": "348c4d62-bfbd-4882-9ece-c80bb1c4783b",
+    "name": ""
+  },
+  {
+    "i": 44,
+    "guid": "6d33944a-ec75-4855-a54d-809c75241f6c",
+    "name": ""
+  },
+  {
+    "i": 45,
+    "guid": "04de8591-d2b3-4077-bbbe-b12070094eb6",
+    "name": ""
+  },
+  {
+    "i": 46,
+    "guid": "5a5cb8ca-9382-4e0c-b383-77fb517cd9eb",
+    "name": ""
+  },
+  {
+    "i": 47,
+    "guid": "11faed4c-b21f-4d88-8e48-c4c28a1e50df",
+    "name": ""
+  },
+  {
+    "i": 48,
+    "guid": "4bce7f36-428e-4393-99e3-7e0844404dba",
+    "name": ""
+  },
+  {
+    "i": 49,
+    "guid": "2e3042f3-2bb9-463f-8866-56d75b7c4ab0",
+    "name": ""
+  },
+  {
+    "i": 50,
+    "guid": "94f8a6a7-dc34-4101-88c1-99179cceae83",
+    "name": ""
+  },
+  {
+    "i": 51,
+    "guid": "beb12bee-f6e1-11e1-9fb8-6c626de4aeb1",
+    "name": ""
+  },
+  {
+    "i": 52,
+    "guid": "b7f50e91-a759-412c-ade4-dcd03e7f7c28",
+    "name": "XhciDxe"
+  },
+  {
+    "i": 53,
+    "guid": "240612b7-a063-11d4-9a3a-0090273fc14d",
+    "name": "UsbBusDxe"
+  },
+  {
+    "i": 54,
+    "guid": "2d2e62cf-9ecf-43b7-8219-94e7fc713dfe",
+    "name": "UsbKbDxe"
+  },
+  {
+    "i": 55,
+    "guid": "9fb4b4a7-42c0-4bcd-8540-9bcc6711f83e",
+    "name": "UsbMassStorageDxe"
+  },
+  {
+    "i": 56,
+    "guid": "5af77f10-90df-4e7e-8325-a17ec09d5443",
+    "name": ""
+  },
+  {
+    "i": 57,
+    "guid": "3299a266-15f0-4346-8318-716336736d3e",
+    "name": ""
+  },
+  {
+    "i": 58,
+    "guid": "cd823a4d-7dec-4531-ae5d-4134fa4127b8",
+    "name": ""
+  },
+  {
+    "i": 59,
+    "guid": "5bd181db-0487-4f1a-ae73-820e165611b3",
+    "name": ""
+  },
+  {
+    "i": 60,
+    "guid": "f09ad92e-485c-9cdb-3e05-3385c38f94cc",
+    "name": ""
+  },
+  {
+    "i": 61,
+    "guid": "dcfd1e6d-788d-4ffc-8e1b-ca2f75651a92",
+    "name": "SimpleFbDxe"
+  },
+  {
+    "i": 62,
+    "guid": "569ea0de-b557-4043-84cf-01103fe516e5",
+    "name": ""
+  },
+  {
+    "i": 63,
+    "guid": "3adf8dda-1850-44c5-8c63-bb991849bc6f",
+    "name": ""
+  },
+  {
+    "i": 64,
+    "guid": "5f0937cd-73f9-445e-b320-bb6fd5d3cbde",
+    "name": ""
+  },
+  {
+    "i": 65,
+    "guid": "20583a66-3c26-4d9e-9a8c-e2dfa2914015",
+    "name": ""
+  },
+  {
+    "i": 66,
+    "guid": "b0d3689e-11f8-43c6-8ece-023a29cec35b",
+    "name": ""
+  },
+  {
+    "i": 67,
+    "guid": "7db0793a-4402-4be1-906e-d0fabad2707e",
+    "name": ""
+  },
+  {
+    "i": 68,
+    "guid": "6696936d-3637-467c-87cb-14ea8248948c",
+    "name": ""
+  },
+  {
+    "i": 69,
+    "guid": "51ccf399-4fdf-4e55-a45b-e123f84d456a",
+    "name": ""
+  },
+  {
+    "i": 70,
+    "guid": "408edcec-cf6d-477c-a5a8-b4844e3de281",
+    "name": ""
+  },
+  {
+    "i": 71,
+    "guid": "cccb0c28-4b24-11d5-9a5a-0090273fc14d",
+    "name": "GraphicsConsoleDxe"
+  }
+]

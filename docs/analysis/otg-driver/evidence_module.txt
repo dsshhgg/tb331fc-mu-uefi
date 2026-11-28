@@ -1,0 +1,147 @@
+==============================================================================
+SC89601D regmap field table, decoded from sc8960x_charger.ko .rodata
+  symbol sc8960x_reg_fields @ .rodata+0x2658, 73 x struct reg_field (5 x u32)
+  struct layout from linux-tb331fc/include/linux/regmap.h:1417
+==============================================================================
+  F0   REG 0x00  bits[7:7]
+  F1   REG 0x00  bits[6:5]
+  F2   REG 0x00  bits[4:0]
+  F3   REG 0x01  bits[7:7]
+  F4   REG 0x01  bits[6:6]
+  F5   REG 0x01  bits[5:5]
+  F6   REG 0x01  bits[4:4]
+  F7   REG 0x01  bits[3:1]
+  F8   REG 0x01  bits[0:0]
+  F9   REG 0x02  bits[7:7]
+  F10  REG 0x02  bits[5:0]
+  F11  REG 0x03  bits[7:4]
+  F12  REG 0x03  bits[3:0]
+  F13  REG 0x04  bits[7:3]
+  F14  REG 0x04  bits[2:1]
+  F15  REG 0x04  bits[0:0]
+  F16  REG 0x05  bits[7:7]
+  F17  REG 0x05  bits[5:4]
+  F18  REG 0x05  bits[3:3]
+  F19  REG 0x05  bits[2:2]
+  F20  REG 0x05  bits[1:1]
+  F21  REG 0x05  bits[0:0]
+  F22  REG 0x06  bits[7:6]
+  F23  REG 0x06  bits[5:4]
+  F24  REG 0x06  bits[3:0]
+  F25  REG 0x07  bits[7:7]
+  F26  REG 0x07  bits[6:6]
+  F27  REG 0x07  bits[5:5]
+  F28  REG 0x07  bits[4:4]
+  F29  REG 0x07  bits[3:3]
+  F30  REG 0x07  bits[2:2]
+  F31  REG 0x07  bits[1:0]
+  F32  REG 0x08  bits[7:5]
+  F33  REG 0x08  bits[4:3]
+  F34  REG 0x08  bits[2:2]
+  F35  REG 0x08  bits[1:1]
+  F36  REG 0x08  bits[0:0]
+  F37  REG 0x09  bits[7:7]
+  F38  REG 0x09  bits[6:6]
+  F39  REG 0x09  bits[5:4]
+  F40  REG 0x09  bits[3:3]
+  F41  REG 0x09  bits[2:0]
+  F42  REG 0x0A  bits[7:7]
+  F43  REG 0x0A  bits[6:6]
+  F44  REG 0x0A  bits[5:5]
+  F45  REG 0x0A  bits[4:4]
+  F46  REG 0x0A  bits[3:3]
+  F47  REG 0x0A  bits[2:2]
+  F48  REG 0x0A  bits[1:1]
+  F49  REG 0x0A  bits[0:0]
+  F50  REG 0x0B  bits[7:7]
+  F51  REG 0x0B  bits[6:3]
+  F52  REG 0x0B  bits[2:0]
+  F53  REG 0x0C  bits[7:7]
+  F54  REG 0x0C  bits[6:6]
+  F55  REG 0x0C  bits[5:4]
+  F56  REG 0x0C  bits[3:2]
+  F57  REG 0x0C  bits[1:0]
+  F58  REG 0x0D  bits[7:6]
+  F59  REG 0x0D  bits[5:4]
+  F60  REG 0x0D  bits[3:3]
+  F61  REG 0x0D  bits[2:1]
+  F62  REG 0x0D  bits[0:0]
+  F63  REG 0x0E  bits[7:7]
+  F64  REG 0x0E  bits[6:6]
+  F65  REG 0x0E  bits[5:5]
+  F66  REG 0x0E  bits[4:4]
+  F67  REG 0x0E  bits[3:3]
+  F68  REG 0x0E  bits[2:1]
+  F69  REG 0x0E  bits[0:0]
+  F70  REG 0x81  bits[1:1]
+  F71  REG 0x81  bits[4:2]
+  F72  REG 0x81  bits[7:5]
+
+==============================================================================
+sc8960x_set_otg  (vendor OTG enable sequence)
+  struct offsets +64 / +72 are field pointers: idx = (off-24)/8
+==============================================================================
+  [struct+64] -> F5 -> REG 0x01[5:5]
+  [struct+72] -> F6 -> REG 0x01[4:4]
+  [struct+96] -> F9 -> REG 0x02[7:7]
+
+==============================================================================
+sc8960x_parse_dt: device-tree property -> struct offset -> register
+  (name pointers resolved through .rela.text, hex addends into .rodata)
+==============================================================================
+  sc8960x,pfm-dis            struct+0x260  F3   REG 0x01[7:7]
+  sc8960x,vsys-min           struct+0x264  F7   REG 0x01[3:1]
+  sc8960x,vbat-low-otg       struct+0x268  F8   REG 0x01[0:0]
+  sc8960x,ipre-chg           struct+0x26c  F11  REG 0x03[7:4]
+  sc8960x,itermination       struct+0x270  F12  REG 0x03[3:0]
+  sc8960x,vbat-volt          struct+0x274  F13  REG 0x04[7:3]
+  sc8960x,top-off-timer      struct+0x278  F14  REG 0x04[2:1]
+  sc8960x,vrechg-volt        struct+0x27c  F58  REG 0x0D[7:6]
+  sc8960x,en-termination     struct+0x280  F16  REG 0x05[7:7]
+  sc8960x,wdt-timer          struct+0x284  F17  REG 0x05[5:4]
+  sc8960x,en-chg-saft-timer  struct+0x288  F18  REG 0x05[3:3]
+  sc8960x,charge-timer       struct+0x28c  F19  REG 0x05[2:2]
+  sc8960x,vac-ovp            struct+0x290  F22  REG 0x06[7:6]
+  sc8960x,iboost             struct+0x294  F9   REG 0x02[7:7]
+  sc8960x,vboost             struct+0x298  F23  REG 0x06[5:4]
+  sc8960x,vindpm-track       struct+0x29c  F31  REG 0x07[1:0]
+  sc8960x,vindpm-int-mask    struct+0x2a0  F48  REG 0x0A[1:1]
+  sc8960x,iindpm-int-mask    struct+0x2a4  F49  REG 0x0A[0:0]
+  sc8960x,vpre-to-cc         struct+0x2a8  F63  REG 0x0E[7:7]
+  sc8960x,auto-dpdm-en       struct+0x2ac  F65  REG 0x0E[5:5]
+  sc8960x,ntc-pin-dis        struct+0x2b0  F69  REG 0x0E[0:0]
+
+  live values from the device (i2c-1 0x6b, master):
+    vboost       = 0x0c
+    iboost       = 1
+    wdt-timer    = 0
+    vbat-volt    = 0x54
+    vsys-min     = 5
+    vac-ovp      = 3
+
+==============================================================================
+VBUS_GD identity proof
+  sc8960x_get_charge_stat (0x5d9c) first reads field ptr [x20+360] = F42,
+  i.e. REG 0x0A bit7, and its error branch prints field number 42
+  ('sc8960x read field %d fail: %d', immediate w2=0x2a) while the companion
+  branch uses the string 'read VBUS_GD failed'. Its second read is
+  [x20+288] = F33 = REG 0x08[4:3] with 'read CHG_STAT failed'.
+==============================================================================
+  F42 = REG 0x0A[7:7]
+  F33 = REG 0x08[4:3]
+
+==============================================================================
+QUP SE clock plan (linux-tb331fc/drivers/clk/qcom/gcc-sm6225.c)
+==============================================================================
+  SE1  halt_reg 0x1f274  cmd_rcgr 0x1f278  enable_mask BIT(11) of 0x7900c
+  SE2  halt_reg 0x1f3a4  cmd_rcgr 0x1f3a8  enable_mask BIT(12) of 0x7900c
+  SE5  halt_reg 0x1f734  cmd_rcgr 0x1f738  enable_mask BIT(15) of 0x7900c
+
+==============================================================================
+TLMM tile assignment (linux-tb331fc/drivers/pinctrl/qcom/pinctrl-sm6225.c)
+==============================================================================
+  PINGROUP(4|5,  WEST, qup1, ...)   -> 0x00400000 + 0x00100000 + pin*0x1000
+  PINGROUP(6|7,  WEST, qup2, ...)
+  PINGROUP(14|15, WEST, qup5, ...)
+  DT pinctrl@400000 reg = <0x00400000 0x00C00000>, tiles = {south, east, west}
+  cfg field: function << 2, drive << 6, pull[1:0]; 2 mA + bias-disable = 0

@@ -1,0 +1,113 @@
+### sc8960x_usb_changed_workfunc (112 insns)
+   3520:	paciasp                                             
+   3524:	sub	sp, sp, #0x30                                   
+   3528:	str	x30, [x18], #8                                  
+   352c:	stp	x29, x30, [sp, #16]                             
+   3530:	add	x29, sp, #0x10                                  
+   3534:	stp	x20, x19, [sp, #32]                             
+   3538:	mrs	x8, sp_el0                                      
+   353c:	sub	x9, x0, #0x428                                  
+   3540:	ldr	x8, [x8, #1504]                                 
+   3544:	sub	x20, x0, #0x8d8                                 
+   3548:	str	x8, [sp, #8]                                    
+   354c:	ldr	x8, [x9]                                        
+   3550:	str	xzr, [sp]                                       
+   3554:	cbnz	x8, 357c <sc8960x_usb_changed_workfunc.70ce279a7c2d98af01179d3bed08f140+0x5c>
+   3558:	adrp	x0, 0 <__cfi_check>                             ; str 'usb'
+   355c:	add	x0, x0, #0x0                                     ; str 'usb'
+   3560:	bl	0 <power_supply_get_by_name>                      ; power_supply_get_by_name
+   3564:	str	x0, [x20, #1200]                                
+   3568:	cbnz	x0, 357c <sc8960x_usb_changed_workfunc.70ce279a7c2d98af01179d3bed08f140+0x5c>
+   356c:	adrp	x0, 0 <__cfi_check>                             ; str '\x013usb psy not found!\n'
+   3570:	add	x0, x0, #0x0                                     ; str '\x013usb psy not found!\n'
+   3574:	bl	0 <_printk>                                       ; _printk
+   3578:	b	3620 <sc8960x_usb_changed_workfunc.70ce279a7c2d98af01179d3bed08f140+0x100>
+   357c:	ldr	x8, [x20, #1256]                                
+   3580:	ldr	x2, [x8, #8]                                    
+   3584:	cmn	x2, #0x1, lsl #12                               
+   3588:	b.hi	35e8 <sc8960x_usb_changed_workfunc.70ce279a7c2d98af01179d3bed08f140+0xc8>  // b.pmore
+   358c:	cbnz	x2, 35dc <sc8960x_usb_changed_workfunc.70ce279a7c2d98af01179d3bed08f140+0xbc>
+   3590:	adrp	x1, 0 <__cfi_check>                             ; str 'usb_real_type'
+   3594:	ldr	x0, [x20]                                       
+   3598:	add	x1, x1, #0x0                                     ; str 'usb_real_type'
+   359c:	bl	0 <iio_channel_get>                               ; iio_channel_get
+   35a0:	ldr	x8, [x20, #1256]                                
+   35a4:	str	x0, [x8, #8]                                    
+   35a8:	ldr	x8, [x20, #1256]                                
+   35ac:	ldr	x2, [x8, #8]                                    
+   35b0:	cmn	x2, #0xfff                                      
+   35b4:	b.cc	35dc <sc8960x_usb_changed_workfunc.70ce279a7c2d98af01179d3bed08f140+0xbc>  // b.lo, b.ul, b.last
+   35b8:	cmn	w2, #0x205                                      
+   35bc:	b.ne	35c4 <sc8960x_usb_changed_workfunc.70ce279a7c2d98af01179d3bed08f140+0xa4>  // b.any
+   35c0:	str	xzr, [x8, #8]                                   
+   35c4:	adrp	x0, 0 <__cfi_check>                             ; str '\x013Failed to get IIO channel %s, rc=%d\n'
+   35c8:	adrp	x1, 0 <__cfi_check>                             ; str 'usb_real_type'
+   35cc:	add	x0, x0, #0x0                                     ; str '\x013Failed to get IIO channel %s, rc=%d\n'
+   35d0:	add	x1, x1, #0x0                                     ; str 'usb_real_type'
+   35d4:	bl	0 <_printk>                                       ; _printk
+   35d8:	b	35e8 <sc8960x_usb_changed_workfunc.70ce279a7c2d98af01179d3bed08f140+0xc8>
+   35dc:	mov	x1, sp                                          
+   35e0:	mov	x0, x2                                          
+   35e4:	bl	0 <iio_read_channel_processed>                    ; iio_read_channel_processed
+   35e8:	ldr	w19, [sp]                                       
+   35ec:	adrp	x1, 0 <__cfi_check>                             ; str 'usb_real_type = %d'
+   35f0:	ldr	x0, [x20]                                       
+   35f4:	add	x1, x1, #0x0                                     ; str 'usb_real_type = %d'
+   35f8:	mov	w2, w19                                         
+   35fc:	bl	0 <_dev_err>                                      ; _dev_err
+   3600:	cmp	w19, #0x6                                       
+   3604:	b.ne	361c <sc8960x_usb_changed_workfunc.70ce279a7c2d98af01179d3bed08f140+0xfc>  // b.any
+   3608:	ldr	x0, [x20, #2408]                                
+   360c:	bl	0 <tcpm_inquire_typec_attach_state>               ; tcpm_inquire_typec_attach_state
+   3610:	and	w8, w0, #0xff                                   
+   3614:	cmp	w8, #0x1                                        
+   3618:	b.eq	364c <sc8960x_usb_changed_workfunc.70ce279a7c2d98af01179d3bed08f140+0x12c>  // b.none
+   361c:	strb	wzr, [x20, #2604]                              
+   3620:	mrs	x8, sp_el0                                      
+   3624:	ldr	x8, [x8, #1504]                                 
+   3628:	ldr	x9, [sp, #8]                                    
+   362c:	cmp	x8, x9                                          
+   3630:	b.ne	36d8 <sc8960x_usb_changed_workfunc.70ce279a7c2d98af01179d3bed08f140+0x1b8>  // b.any
+   3634:	ldp	x20, x19, [sp, #32]                             
+   3638:	ldp	x29, x30, [sp, #16]                             
+   363c:	ldr	x30, [x18, #-8]!                                
+   3640:	add	sp, sp, #0x30                                   
+   3644:	autiasp                                             
+   3648:	ret                                                 
+   364c:	adrp	x0, 0 <__cfi_check>                             ; str '\x013%s:voltage = %dmV, current = %dmA\n'
+   3650:	adrp	x1, 0 <__cfi_check>                             ; str 'usbpd_select_pdo'
+   3654:	add	x0, x0, #0x0                                     ; str '\x013%s:voltage = %dmV, current = %dmA\n'
+   3658:	add	x1, x1, #0x0                                     ; str 'usbpd_select_pdo'
+   365c:	mov	w2, #0x2328                	// #9000            
+   3660:	mov	w3, #0xbb8                 	// #3000            
+   3664:	bl	0 <_printk>                                       ; _printk
+   3668:	ldr	x0, [x20, #2408]                                
+   366c:	bl	0 <tcpm_inquire_pd_connected>                     ; tcpm_inquire_pd_connected
+   3670:	tbz	w0, #0, 36c0 <sc8960x_usb_changed_workfunc.70ce279a7c2d98af01179d3bed08f140+0x1a0>
+   3674:	ldr	x0, [x20, #2408]                                
+   3678:	mov	w1, #0x2328                	// #9000             ; imm 0x0x2328
+   367c:	mov	w2, #0xbb8                 	// #3000            
+   3680:	mov	x3, xzr                                         
+   3684:	bl	0 <tcpm_dpm_pd_request>                           ; tcpm_dpm_pd_request
+   3688:	cbz	w0, 361c <sc8960x_usb_changed_workfunc.70ce279a7c2d98af01179d3bed08f140+0xfc>
+   368c:	ldr	x0, [x20, #2408]                                
+   3690:	mov	w1, #0x2328                	// #9000             ; imm 0x0x2328
+   3694:	mov	w2, #0xbb8                 	// #3000            
+   3698:	mov	x3, xzr                                         
+   369c:	bl	0 <tcpm_dpm_pd_request>                           ; tcpm_dpm_pd_request
+   36a0:	cbz	w0, 361c <sc8960x_usb_changed_workfunc.70ce279a7c2d98af01179d3bed08f140+0xfc>
+   36a4:	mov	w2, w0                                          
+   36a8:	adrp	x0, 0 <__cfi_check>                             ; str '\x013%s:failed,ret(%d)\n'
+   36ac:	adrp	x1, 0 <__cfi_check>                             ; str 'usbpd_select_pdo'
+   36b0:	add	x0, x0, #0x0                                     ; str '\x013%s:failed,ret(%d)\n'
+   36b4:	add	x1, x1, #0x0                                     ; str 'usbpd_select_pdo'
+   36b8:	bl	0 <_printk>                                       ; _printk
+   36bc:	b	361c <sc8960x_usb_changed_workfunc.70ce279a7c2d98af01179d3bed08f140+0xfc>
+   36c0:	adrp	x0, 0 <__cfi_check>                             ; str '\x013%s:PD not connect\n'
+   36c4:	adrp	x1, 0 <__cfi_check>                             ; str 'usbpd_select_pdo'
+   36c8:	add	x0, x0, #0x0                                     ; str '\x013%s:PD not connect\n'
+   36cc:	add	x1, x1, #0x0                                     ; str 'usbpd_select_pdo'
+   36d0:	bl	0 <_printk>                                       ; _printk
+   36d4:	b	361c <sc8960x_usb_changed_workfunc.70ce279a7c2d98af01179d3bed08f140+0xfc>
+   36d8:	bl	0 <__stack_chk_fail>                              ; __stack_chk_fail
+                                                             

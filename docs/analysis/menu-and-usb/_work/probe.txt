@@ -1,0 +1,72 @@
+### t19 offline probe - read-only
+
+== WIM header: F:\sources\boot.wim  (468933976 B)
+   magic          b'MSWIM\x00\x00\x00'
+   header_size    208 (0xD0)
+   version        1.13.0 (0x00010D00)
+   flags          0x00040082
+   chunk_size     32768
+   guid           cb50a1faa758c23aeb6d719c1b1e0388
+   part/total     1/1
+   image_count    2
+   offset_table   size=144115188076334722 offset=468449030 (0x1BEBF706)
+   xml_data       size=478850 offset=144115188075861968 (0x2000000000017D0)
+   metadata       size=144115188075861968 offset=468927880 (0x1BF34588)
+   *** BOOT INDEX u64@0x50 = 468927880   (u32@0x50=468927880, u32@0x54=0) ***
+   integrity      size=6096 offset=432345564228470818
+   xml_resource   478850 B at 0x2000000000017D0
+
+== BCD hive: F:\EFI\Microsoft\Boot\BCD  (16384 B = 16 KiB)
+   sequence1/2    285/285   MATCH (clean)
+   last-written   130131625543759935 (FILETIME)
+   version        1.3   filetype=0 format=1
+   clustering     1
+   root cell off  0x20  hive_bins_size=12288 (0x3000)  declared_end=12800
+   hive file name '\\??\\F:\\EFI\\Microsoft\\Boot\\BCD'
+   checksum       stored=0x6D51089A computed=0x6D51089A  OK
+   hbin blocks    0 -> []
+   hbin coverage  ends at 0x200 of 0x4000
+   keys (nk)      0
+   sibling BCD.LOG: 16384 B, first16=726567661c0100001c0100003f789422 (regf)
+   sibling BCD.LOG1: 0 B, first16= (all zero)
+   sibling BCD.LOG2: 0 B, first16= (all zero)
+
+== PE: F:\EFI\BOOT\BOOTAA64.EFI  (1789800 B)
+   e_lfanew       0xE0
+   machine        0xAA64 (IMAGE_FILE_MACHINE_ARM64)
+   sections       6   TimeDateStamp=0xD091958C (3499201932)   characteristics=0x2022
+   opt magic      0x020B (PE32+)
+   Subsystem      10 (EFI_APPLICATION)
+   SubsystemVer   1.0
+   DllChars       0x0100
+   SizeOfImage    0x1F8000  SizeOfHeaders=0x400
+   EntryPointRVA  0x23490  CheckSum=0x001B6030
+   dir[0] export         rva=0x198EA0 size=52 (0x34)
+   dir[2] resource       rva=0x1E6000 size=67976 (0x10988)
+   dir[3] exception      rva=0x1DE000 size=31024 (0x7930)
+   dir[4] security(cert) rva=0x1B2A00 size=9576 (0x2568)
+   dir[5] basereloc      rva=0x1F7000 size=3832 (0xEF8)
+   dir[6] debug          rva=0x1F8A0 size=112 (0x70)
+   WIN_CERTIFICATE length=9576 revision=0x0200 type=0x0002 (PKCS_SIGNED_DATA)
+   pkcs7 bytes    9568  head=3082255c06092a86
+   signer strings ['Microsoft Corporation1', 'Microsoft Corporation1-0', 'Microsoft Corporation1200', 'Microsoft Ireland Operations Limited1', 'Microsoft Root Certificate Authority 20100', 'Microsoft Time-Stamp PCA 2010', 'Microsoft Time-Stamp PCA 20100', 'Microsoft Time-Stamp Service']
+
+== PE: F:\EFI\Microsoft\Boot\bootmgfw.efi  (1789800 B)
+   e_lfanew       0xE0
+   machine        0xAA64 (IMAGE_FILE_MACHINE_ARM64)
+   sections       6   TimeDateStamp=0xD091958C (3499201932)   characteristics=0x2022
+   opt magic      0x020B (PE32+)
+   Subsystem      10 (EFI_APPLICATION)
+   SubsystemVer   1.0
+   DllChars       0x0100
+   SizeOfImage    0x1F8000  SizeOfHeaders=0x400
+   EntryPointRVA  0x23490  CheckSum=0x001B6030
+   dir[0] export         rva=0x198EA0 size=52 (0x34)
+   dir[2] resource       rva=0x1E6000 size=67976 (0x10988)
+   dir[3] exception      rva=0x1DE000 size=31024 (0x7930)
+   dir[4] security(cert) rva=0x1B2A00 size=9576 (0x2568)
+   dir[5] basereloc      rva=0x1F7000 size=3832 (0xEF8)
+   dir[6] debug          rva=0x1F8A0 size=112 (0x70)
+   WIN_CERTIFICATE length=9576 revision=0x0200 type=0x0002 (PKCS_SIGNED_DATA)
+   pkcs7 bytes    9568  head=3082255c06092a86
+   signer strings ['Microsoft Corporation1', 'Microsoft Corporation1-0', 'Microsoft Corporation1200', 'Microsoft Ireland Operations Limited1', 'Microsoft Root Certificate Authority 20100', 'Microsoft Time-Stamp PCA 2010', 'Microsoft Time-Stamp PCA 20100', 'Microsoft Time-Stamp Service']

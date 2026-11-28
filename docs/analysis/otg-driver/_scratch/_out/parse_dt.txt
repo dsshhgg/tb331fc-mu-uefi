@@ -1,0 +1,211 @@
+### sc8960x_parse_dt
+   121c:	paciasp
+   1220:	sub	sp, sp, #0x1c0
+   1224:	str	x30, [x18], #8
+   1228:	stp	x29, x30, [sp, #352]
+   122c:	add	x29, sp, #0x160
+   1230:	str	x28, [sp, #368]
+   1234:	stp	x26, x25, [sp, #384]
+   1238:	stp	x24, x23, [sp, #400]
+   123c:	stp	x22, x21, [sp, #416]
+   1240:	stp	x20, x19, [sp, #432]
+   1244:	mrs	x9, sp_el0
+   1248:	adrp	x10, 0 <__cfi_check>                              ; .rodata+0x70e  <ro+70e bin 640a>
+   124c:	ldr	x9, [x9, #1504]
+   1250:	add	x10, x10, #0x0                                     ; .rodata+0x70e  <ro+70e bin 640a>
+   1254:	adrp	x11, 0 <__cfi_check>                              ; .rodata+0x86b  <ro+86b bin 3a20566275732072>
+   1258:	add	x8, x0, #0x260
+   125c:	add	x11, x11, #0x0                                     ; .rodata+0x86b  <ro+86b bin 3a20566275732072>
+   1260:	add	x21, x0, #0x960
+   1264:	stur	x9, [x29, #-8]
+   1268:	add	x9, x8, #0x4
+   126c:	stp	x10, x8, [sp, #8]
+   1270:	adrp	x10, 0 <__cfi_check>                              ; .rodata+0x7cb  <ro+7cb bin 655f646f6e652825>
+   1274:	add	x10, x10, #0x0                                     ; .rodata+0x7cb  <ro+7cb bin 655f646f6e652825>
+   1278:	ldr	x12, [x0, #8]
+   127c:	stp	x11, x9, [sp, #24]
+   1280:	add	x9, x0, #0x268
+   1284:	adrp	x11, 0 <__cfi_check>                              ; .rodata+0x68f  <ro+68f bin 65206461696c7920>
+   1288:	adrp	x1, 0 <__cfi_check>
+   128c:	add	x11, x11, #0x0                                     ; .rodata+0x68f  <ro+68f bin 65206461696c7920>
+   1290:	ldr	x20, [x12, #784]
+   1294:	stp	x10, x9, [sp, #40]
+   1298:	add	x9, x8, #0xc
+   129c:	adrp	x10, 0 <__cfi_check>                              ; .rodata+0x13  <ro+13 bin ae4faeae6b>
+   12a0:	mov	x19, x0
+   12a4:	add	x10, x10, #0x0                                     ; .rodata+0x13  <ro+13 bin ae4faeae6b>
+   12a8:	add	x1, x1, #0x0
+   12ac:	stp	x11, x9, [sp, #56]
+   12b0:	add	x9, x0, #0x270
+   12b4:	adrp	x11, 0 <__cfi_check>                              ; .rodata+0xa6  <ro+a6 bin 8585858585858585>
+   12b8:	mov	x2, x21
+   12bc:	add	x11, x11, #0x0                                     ; .rodata+0xa6  <ro+a6 bin 8585858585858585>
+   12c0:	stp	x10, x9, [sp, #72]
+   12c4:	add	x9, x8, #0x14
+   12c8:	adrp	x10, 0 <__cfi_check>                              ; .rodata+0x13  <ro+13 bin ae4faeae6b>
+   12cc:	add	x10, x10, #0x0                                     ; .rodata+0x13  <ro+13 bin ae4faeae6b>
+   12d0:	stp	x11, x9, [sp, #88]
+   12d4:	add	x9, x0, #0x278
+   12d8:	adrp	x11, 0 <__cfi_check>                              ; .rodata+0x2  <ro+2 bin 172aaeae3faeaeae>
+   12dc:	add	x11, x11, #0x0                                     ; .rodata+0x2  <ro+2 bin 172aaeae3faeaeae>
+   12e0:	stp	x10, x9, [sp, #104]
+   12e4:	add	x9, x8, #0x1c
+   12e8:	adrp	x10, 0 <__cfi_check>                              ; .rodata+0x774  'g(%d) bc12_done(%d) charge_done(%d) char'
+   12ec:	add	x10, x10, #0x0                                     ; .rodata+0x774  'g(%d) bc12_done(%d) charge_done(%d) char'
+   12f0:	stp	x11, x9, [sp, #120]
+   12f4:	add	x9, x0, #0x280
+   12f8:	adrp	x11, 0 <__cfi_check>
+   12fc:	add	x11, x11, #0x0
+   1300:	stp	x10, x9, [sp, #136]
+   1304:	add	x9, x8, #0x24
+   1308:	adrp	x10, 0 <__cfi_check>                              ; .rodata+0x1  <ro+1 bin 12172aaeae3faeae>
+   130c:	add	x10, x10, #0x0                                     ; .rodata+0x1  <ro+1 bin 12172aaeae3faeae>
+   1310:	stp	x11, x9, [sp, #152]
+   1314:	add	x9, x0, #0x288
+   1318:	adrp	x11, 0 <__cfi_check>                              ; .rodata+0x1  <ro+1 bin 12172aaeae3faeae>
+   131c:	add	x11, x11, #0x0                                     ; .rodata+0x1  <ro+1 bin 12172aaeae3faeae>
+   1320:	stp	x10, x9, [sp, #168]
+   1324:	add	x9, x8, #0x2c
+   1328:	adrp	x10, 0 <__cfi_check>                              ; .rodata+0x1  <ro+1 bin 12172aaeae3faeae>
+   132c:	add	x10, x10, #0x0                                     ; .rodata+0x1  <ro+1 bin 12172aaeae3faeae>
+   1330:	stp	x11, x9, [sp, #184]
+   1334:	add	x9, x0, #0x290
+   1338:	adrp	x11, 0 <__cfi_check>
+   133c:	add	x11, x11, #0x0
+   1340:	stp	x10, x9, [sp, #200]
+   1344:	add	x9, x8, #0x34
+   1348:	adrp	x10, 0 <__cfi_check>                              ; .rodata+0x1  <ro+1 bin 12172aaeae3faeae>
+   134c:	add	x10, x10, #0x0                                     ; .rodata+0x1  <ro+1 bin 12172aaeae3faeae>
+   1350:	stp	x11, x9, [sp, #216]
+   1354:	add	x9, x0, #0x298
+   1358:	adrp	x11, 0 <__cfi_check>                              ; .rodata+0x13  <ro+13 bin ae4faeae6b>
+   135c:	add	x11, x11, #0x0                                     ; .rodata+0x13  <ro+13 bin ae4faeae6b>
+   1360:	stp	x10, x9, [sp, #232]
+   1364:	add	x9, x8, #0x3c
+   1368:	adrp	x10, 0 <__cfi_check>                              ; .rodata+0x1  <ro+1 bin 12172aaeae3faeae>
+   136c:	add	x10, x10, #0x0                                     ; .rodata+0x1  <ro+1 bin 12172aaeae3faeae>
+   1370:	stp	x11, x9, [sp, #248]
+   1374:	add	x9, x0, #0x2a0
+   1378:	adrp	x11, 0 <__cfi_check>                              ; .rodata+0x1  <ro+1 bin 12172aaeae3faeae>
+   137c:	add	x11, x11, #0x0                                     ; .rodata+0x1  <ro+1 bin 12172aaeae3faeae>
+   1380:	stp	x10, x9, [sp, #264]
+   1384:	add	x9, x8, #0x44
+   1388:	adrp	x10, 0 <__cfi_check>                              ; .rodata+0xb2  <ro+b2 bin 856b85856e858585>
+   138c:	add	x8, x8, #0x4c
+   1390:	add	x10, x10, #0x0                                     ; .rodata+0xb2  <ro+b2 bin 856b85856e858585>
+   1394:	stp	x11, x9, [sp, #280]
+   1398:	add	x9, x0, #0x2a8
+   139c:	adrp	x11, 0 <__cfi_check>                              ; .rodata+0x12  <ro+12 bin aeae4faeae6b>
+   13a0:	add	x11, x11, #0x0                                     ; .rodata+0x12  <ro+12 bin aeae4faeae6b>
+   13a4:	stp	x10, x9, [sp, #296]
+   13a8:	adrp	x9, 0 <__cfi_check>                               ; .rodata+0x1  <ro+1 bin 12172aaeae3faeae>
+   13ac:	add	x9, x9, #0x0                                       ; .rodata+0x1  <ro+1 bin 12172aaeae3faeae>
+   13b0:	add	x10, x0, #0x2b0
+   13b4:	mov	x0, x20
+   13b8:	stp	x11, x8, [sp, #312]
+   13bc:	stp	x9, x10, [sp, #328]
+   13c0:	bl	0 <of_property_read_string>                         ; of_property_read_string+0x0
+   13c4:	cbnz	w0, 14cc <sc8960x_parse_dt+0x2b0>
+   13c8:	adrp	x23, 0 <__cfi_check>                              ; .rodata+0x718  'y_usb_type(%d) vbus_good(%d) vbus_voltag'
+   13cc:	mov	x24, xzr
+   13d0:	add	x25, sp, #0x8
+   13d4:	add	x23, x23, #0x0                                     ; .rodata+0x718  'y_usb_type(%d) vbus_good(%d) vbus_voltag'
+   13d8:	add	x26, x25, x24
+   13dc:	mov	x0, x20
+   13e0:	mov	w3, #0x1                   	// #1
+   13e4:	mov	x4, xzr
+   13e8:	ldp	x1, x2, [x26]
+   13ec:	bl	0 <of_property_read_variable_u32_array>             ; of_property_read_variable_u32_array+0x0
+   13f0:	mov	w22, w0
+   13f4:	ldr	x0, [x19]
+   13f8:	ldr	x2, [x26]
+   13fc:	tbnz	w22, #31, 14bc <sc8960x_parse_dt+0x2a0>
+   1400:	ldr	x8, [x26, #8]
+   1404:	mov	x1, x23
+   1408:	ldr	w3, [x8]
+   140c:	bl	0 <_dev_info>                                       ; _dev_info+0x0
+   1410:	add	x24, x24, #0x10
+   1414:	cmp	x24, #0x150
+   1418:	b.ne	13d8 <sc8960x_parse_dt+0x1bc>  // b.any
+   141c:	adrp	x1, 0 <__cfi_check>                               ; .rodata+0x74  <ro+74 bin 0785850a8585850d>
+   1420:	mov	x0, x20
+   1424:	add	x1, x1, #0x0                                       ; .rodata+0x74  <ro+74 bin 0785850a8585850d>
+   1428:	mov	w2, wzr
+   142c:	mov	x3, xzr
+   1430:	bl	0 <of_get_named_gpio_flags>                         ; of_get_named_gpio_flags+0x0
+   1434:	mov	w2, w0
+   1438:	cmp	w0, #0x200
+   143c:	str	w2, [x19, #692]
+   1440:	b.cs	14ec <sc8960x_parse_dt+0x2d0>  // b.hs, b.nlast
+   1444:	adrp	x1, 0 <__cfi_check>
+   1448:	ldr	x0, [x21]
+   144c:	add	x1, x1, #0x0
+   1450:	bl	0 <strcmp>                                          ; strcmp+0x0
+   1454:	cbz	w0, 1460 <sc8960x_parse_dt+0x244>
+   1458:	mov	w22, wzr
+   145c:	b	150c <sc8960x_parse_dt+0x2f0>
+   1460:	adrp	x1, 0 <__cfi_check>                               ; .rodata+0x881  <ro+881 bin 797374656d0a>
+   1464:	mov	x0, x20
+   1468:	add	x1, x1, #0x0                                       ; .rodata+0x881  <ro+881 bin 797374656d0a>
+   146c:	mov	w2, wzr
+   1470:	mov	x3, xzr
+   1474:	bl	0 <of_get_named_gpio_flags>                         ; of_get_named_gpio_flags+0x0
+   1478:	mov	w8, w0
+   147c:	ldr	x0, [x19]
+   1480:	cmp	w8, #0x200
+   1484:	str	w8, [x19, #2440]
+   1488:	b.cs	14f8 <sc8960x_parse_dt+0x2dc>  // b.hs, b.nlast
+   148c:	adrp	x2, 0 <__cfi_check>                               ; .rodata+0x1  <ro+1 bin 12172aaeae3faeae>
+   1490:	mov	w1, w8
+   1494:	add	x2, x2, #0x0                                       ; .rodata+0x1  <ro+1 bin 12172aaeae3faeae>
+   1498:	bl	0 <devm_gpio_request>                               ; devm_gpio_request+0x0
+   149c:	mov	w22, w0
+   14a0:	ldr	w1, [x19, #2440]
+   14a4:	cbnz	w0, 154c <sc8960x_parse_dt+0x330>
+   14a8:	mov	w0, w1
+   14ac:	bl	0 <gpio_to_desc>                                    ; gpio_to_desc+0x0
+   14b0:	mov	w1, wzr
+   14b4:	bl	0 <gpiod_direction_output_raw>                      ; gpiod_direction_output_raw+0x0
+   14b8:	b	150c <sc8960x_parse_dt+0x2f0>
+   14bc:	adrp	x1, 0 <__cfi_check>                               ; .rodata+0x1  <ro+1 bin 12172aaeae3faeae>
+   14c0:	add	x1, x1, #0x0                                       ; .rodata+0x1  <ro+1 bin 12172aaeae3faeae>
+   14c4:	bl	0 <_dev_err>                                        ; _dev_err+0x0
+   14c8:	b	150c <sc8960x_parse_dt+0x2f0>
+   14cc:	adrp	x8, 0 <__cfi_check>                               ; .rodata+0x13  <ro+13 bin ae4faeae6b>
+   14d0:	adrp	x1, 0 <__cfi_check>                               ; .rodata+0x876  <ro+876 bin 7665642072656c61>
+   14d4:	ldr	x0, [x19]
+   14d8:	add	x8, x8, #0x0                                       ; .rodata+0x13  <ro+13 bin ae4faeae6b>
+   14dc:	add	x1, x1, #0x0                                       ; .rodata+0x876  <ro+876 bin 7665642072656c61>
+   14e0:	str	x8, [x19, #2400]
+   14e4:	bl	0 <_dev_err>                                        ; _dev_err+0x0
+   14e8:	b	13c8 <sc8960x_parse_dt+0x1ac>
+   14ec:	ldr	x0, [x19]
+   14f0:	adrp	x1, 0 <__cfi_check>                               ; .rodata+0x8  <ro+8 bin aeaeaeaeaeaeaeae>
+   14f4:	b	1500 <sc8960x_parse_dt+0x2e4>
+   14f8:	adrp	x1, 0 <__cfi_check>                               ; .rodata+0x8  <ro+8 bin aeaeaeaeaeaeaeae>
+   14fc:	mov	w2, w8
+   1500:	add	x1, x1, #0x0                                       ; .rodata+0x8  <ro+8 bin aeaeaeaeaeaeaeae>
+   1504:	bl	0 <_dev_err>                                        ; _dev_err+0x0
+   1508:	mov	w22, #0xffffffea            	// #-22
+   150c:	mrs	x8, sp_el0
+   1510:	ldr	x8, [x8, #1504]
+   1514:	ldur	x9, [x29, #-8]
+   1518:	cmp	x8, x9
+   151c:	b.ne	155c <sc8960x_parse_dt+0x340>  // b.any
+   1520:	mov	w0, w22
+   1524:	ldr	x28, [sp, #368]
+   1528:	ldp	x20, x19, [sp, #432]
+   152c:	ldp	x22, x21, [sp, #416]
+   1530:	ldp	x24, x23, [sp, #400]
+   1534:	ldp	x26, x25, [sp, #384]
+   1538:	ldp	x29, x30, [sp, #352]
+   153c:	ldr	x30, [x18, #-8]!
+   1540:	add	sp, sp, #0x1c0
+   1544:	autiasp
+   1548:	ret
+   154c:	adrp	x0, 0 <__cfi_check>                               ; .rodata+0x1  <ro+1 bin 12172aaeae3faeae>
+   1550:	add	x0, x0, #0x0                                       ; .rodata+0x1  <ro+1 bin 12172aaeae3faeae>
+   1554:	bl	0 <_printk>                                         ; _printk+0x0
+   1558:	b	150c <sc8960x_parse_dt+0x2f0>
+   155c:	bl	0 <__stack_chk_fail>                                ; __stack_chk_fail+0x0
+   

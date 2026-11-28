@@ -1,0 +1,236 @@
+[ok] 1  (A layout-return 头部反提)
+    size=100663296 (==100663296: True)
+    outer: magic=b'ANDROID!' kernel_size=0x2cc0000 header_size=0x630 header_version=4
+    inner: text_offset=0x0 image_size=0x2cc0000 flags=0xa magic=b'ARMd'
+    code0=0xfa405a4d code1=0x14a4627f -> Image+0x2918a00 (期望 Image+0x02918a00)
+    新布局自洽: kernel_size==image_size==0x2cc0000 == FD_IMAGE+FDSIZE=0x2cc0000
+[ok] 1  (B sec-takeover 头部反提)
+    size=100663296 (==100663296: True)
+    outer: magic=b'ANDROID!' kernel_size=0x2cc0000 header_size=0x630 header_version=4
+    inner: text_offset=0x0 image_size=0x2cc0000 flags=0xa magic=b'ARMd'
+    code0=0xfa405a4d code1=0x14a4627f -> Image+0x2918a00 (期望 Image+0x02918a00)
+    新布局自洽: kernel_size==image_size==0x2cc0000 == FD_IMAGE+FDSIZE=0x2cc0000
+[ok] 2  (A layout-return FD 片段)
+    文件偏移 0x29c1000 (Image+0x29c0000)，长度 0x300000 (3145728 B)
+    源 FD (w1-v13/out/payload-v13-DEBUG.fd) SHA256 = 2b0e97509cab8be906d6a9915d43f90e99dee3be591107baf8400a650ada3ef6  (brief 期望 2b0e97509cab8be906d6a9915d43f90e99dee3be591107baf8400a650ada3ef6: 一致)
+    图内 FD 片段 SHA256 = 2877adc945d3dd02726ed42c8cce19c53662100f282d9b7ed4560ba5cd0c7608
+    图内片段与源 FD 差异区间(有意的 SEC 标记补丁): [0x400,0x402), [0x403,0x411), [0x412,0x41d), [0x41e,0x426), [0x427,0x42d), [0x42e,0x436), [0x437,0x466), [0x467,0x46d), [0x46e,0x47d), [0x47e,0x482), [0x483,0x48a), [0x48b,0x48c), [0x1000,0x1004)
+    差异 133 B，其余 0x2fff7b B 逐字节相同
+    NOTE: 最终图 FD 片段哈希 != 2b0e97…：B 的 SEC 入口标记（brief 明确要求）必须改写 FD+0x1000 首指令并在 FD+0x400 腔内放标记桩，故等价判据为『源 FD 哈希命中 + 图内差异仅限标记补丁两处』，上列区间已证。
+[ok] 2  (B sec-takeover FD 片段)
+    文件偏移 0x29c1000 (Image+0x29c0000)，长度 0x300000 (3145728 B)
+    源 FD (w1-v13/out/payload-v13-DEBUG.fd) SHA256 = 2b0e97509cab8be906d6a9915d43f90e99dee3be591107baf8400a650ada3ef6  (brief 期望 2b0e97509cab8be906d6a9915d43f90e99dee3be591107baf8400a650ada3ef6: 一致)
+    图内 FD 片段 SHA256 = 2877adc945d3dd02726ed42c8cce19c53662100f282d9b7ed4560ba5cd0c7608
+    图内片段与源 FD 差异区间(有意的 SEC 标记补丁): [0x400,0x402), [0x403,0x411), [0x412,0x41d), [0x41e,0x426), [0x427,0x42d), [0x42e,0x436), [0x437,0x466), [0x467,0x46d), [0x46e,0x47d), [0x47e,0x482), [0x483,0x48a), [0x48b,0x48c), [0x1000,0x1004)
+    差异 133 B，其余 0x2fff7b B 逐字节相同
+    NOTE: 最终图 FD 片段哈希 != 2b0e97…：B 的 SEC 入口标记（brief 明确要求）必须改写 FD+0x1000 首指令并在 FD+0x400 腔内放标记桩，故等价判据为『源 FD 哈希命中 + 图内差异仅限标记补丁两处』，上列区间已证。
+[ok] 3  (A FD 首字)
+    FD+0 = 0x14000400 -> FD+0x1000 (期望 0x14000400 -> FD+0x1000)
+[ok] 3  (B FD 首字)
+    FD+0 = 0x14000400 -> FD+0x1000 (期望 0x14000400 -> FD+0x1000)
+[ok] 4  (SEC TE / ZeroVector / _FVH 未被桩覆盖)
+    SEC TE @ FD+0x158: ImageBase=0x5fc00000 EntryRVA=0x1000 (期望 0x5FC00000 / 0x1000)
+    _FVH @ FD+0x28；FD+0..0x400 与 TE 记录区、FD+0x1004.. 之后全部与源 FD 逐字节相同
+    SEC 标记补丁仅动 FD+0x400 腔(原全零, 140B) 与 FD+0x1000 首指令(改向 FD+0x400)
+    FD 首 4 KiB 内结构: ZeroVector(0x0..0x10)/FV 头(_FVH@0x28)/TE 头(0x158) 均原样
+[ok] 5  (A/B 逐字节差异只有 gate 分支点（+vbmeta 摘要连带）)
+    桩差异: [0x144,0x145)（落在 ownership_gate@0x144 的 4B 指令内；两条分支只差低字节 0x82/0x01）
+    全图差异: [0x2919b44,0x2919b45)1B, [0x2cc11a8,0x2cc11c8)32B
+    gate 处 = 文件 0x2919b44 (Image+0x2918b44)
+    A gate: 0x14000082 -> 0x34c (return_primary，相对分支回 Image+0x2550000)
+    B gate: 0x14000001 -> 0x148 (precommit，走 FD 复制/发布/跳 SEC)
+    vbmeta 内差异 [0x2cc11a8, 0x2cc11c8) 32B = AVB hash descriptor 的 SHA256 摘要：摘要覆盖 [0, 0x2cc1000) 含 stub，gate 一字之差必然导致摘要不同（密码学连带，非独立改动）
+    除此二者，两图 FD 片段、头部、桩其余字节全部相同（FDCRC 同值 0x6ba80917）
+[ok] 6  (A layout-return 尺寸+SHA256)
+    100663296 B (==100663296: True)
+    SHA256 = f8659b9060ab41afbdb80d6c4cdcbfc8e6f97ab804d499d1f12982666242f829
+[ok] 6  (B sec-takeover 尺寸+SHA256)
+    100663296 B (==100663296: True)
+    SHA256 = 22f81a3926f208b3ff1a32385d4605968dedb3da5b10b30695339061d7abb0a4
+[ok] 7  (反汇编硬约束审计 · A/B 桩)
+    msr/flags 违规: 无
+    间接分支/返回: ['br x9 @0x268']
+    x0 写/解引用: 无
+    SP/LR/x29/x30 引用: 无
+    桩内唯一间接分支为 enter_fv 的 br x9 → 0x5FC00000(FD+0)；其落点在哈希锁死的 Mu FD 内（FD+0 首字 0x14000400 直跳 FD+0x1000），EL1 stage-1 关闭（已证 SCTLR_EL1.M=0）时无 GP/BTI 检查；桩自身无其它间接分支，返回为相对 b。
+[ok] 7  (反汇编硬约束审计 · SEC 标记)
+    msr/flags 违规: 无
+    间接分支/返回: 无
+    x0 写/解引用: 无
+    SP/LR/x29/x30 引用: 无
+    标记桩全程直接分支；进入/退出均为 FD+0x1000 腔内外相对 b，无需 BTI 落点（SEC 首指令重放 msr spsel,#1 为 brief 指定的被跳指令重放）。
+[ok] 7b  (复制方向与发布序列)
+    commit_copy: ldp x12,x13,[x9],#16 / stp x12,x13,[x10],#16 —— 正向 16B、源(x9=ADR 自定位推得的 FD 实址)与目标(0x5FC00000)由 source_guard/precommit 证不重叠
+    发布: dsb sy → dc cvac(CTR_EL0.DminLine 行长，bic 对齐、xor 精确终止、无标志写) → dest_check CRC32 → ic iallu → dsb sy → isb → br 0x5FC00000
+    CRC32=IEEE/zlib 等价（poly 0xedb88320 反射、init/xorout 0xffffffff，nibble 表16项，已在构建机以 Python 逐步模拟对拍 binascii.crc32 通过）
+[ok] 8  (A 桩落位)
+    桩 920B 放入天然零隙 [文件 0x2919a00, 0x291a000)（0x600 B，stock 中全零，未覆盖任何原字节）
+    桩文件区间 [0x2919a00, 0x2919d98) = Image [0x2918a00, 0x2918d98)
+[ok] 8  (B 桩落位)
+    桩 920B 放入天然零隙 [文件 0x2919a00, 0x291a000)（0x600 B，stock 中全零，未覆盖任何原字节）
+    桩文件区间 [0x2919a00, 0x2919d98) = Image [0x2918a00, 0x2918d98)
+[ok] 9  (PE .data 残留 keepout 未被清零/覆盖)
+    [文件 0x291a000, 0x291aa00) = 0xa00 B 原厂 PE .data 残留（其中非零 2339 B，已证载体kernel_size=0x2919a00 复制区实际覆盖）—— 与 stock 逐字节相同
+    保守扩展 [0x291aa00, 0x291b000) 同样逐字节相同（同时满足另一读法的边界）
+    桩在 0x291a000 之前终止；FD 从 0x29c1000 起（覆盖旧 AVB0@0x2ca8000/0x2cac000 为有意）
+[ok] 10  (A 图相对 stock 的改动区间清单)
+    完整逐段清单已留档 out\_build\diff-A-vs-stock.txt（93450 段）
+    FD 区 [0x29c1000, 0x2cc1000)：新 FD 整体放置，内部 93376 段 2929783B 与 stock 不同（stock 该处是 PE .data 残留/AVB0/零尾，被 FD 覆盖为有意）
+    FD 区之外的改动（74 段）：
+    [0x9, 0xb) 2B
+    [0x1004, 0x1007) 3B
+    [0x1012, 0x1013) 1B
+    [0x2919a00, 0x2919a22) 34B
+    [0x2919a23, 0x2919a36) 19B
+    [0x2919a37, 0x2919a39) 2B
+    [0x2919a3a, 0x2919a42) 8B
+    [0x2919a43, 0x2919a52) 15B
+    [0x2919a53, 0x2919a55) 2B
+    [0x2919a56, 0x2919a62) 12B
+    [0x2919a63, 0x2919a6e) 11B
+    [0x2919a6f, 0x2919a75) 6B
+    [0x2919a76, 0x2919a79) 3B
+    [0x2919a7a, 0x2919a86) 12B
+    [0x2919a87, 0x2919a9e) 23B
+    [0x2919a9f, 0x2919aae) 15B
+    [0x2919aaf, 0x2919ac2) 19B
+    [0x2919ac3, 0x2919ada) 23B
+    [0x2919adb, 0x2919af6) 27B
+    [0x2919af7, 0x2919b22) 43B
+    [0x2919b23, 0x2919b29) 6B
+    [0x2919b2a, 0x2919b39) 15B
+    [0x2919b3a, 0x2919b3e) 4B
+    [0x2919b3f, 0x2919b45) 6B
+    [0x2919b47, 0x2919b52) 11B
+    [0x2919b53, 0x2919b5a) 7B
+    [0x2919b5b, 0x2919b65) 10B
+    [0x2919b66, 0x2919b8e) 40B
+    [0x2919b8f, 0x2919b99) 10B
+    [0x2919b9a, 0x2919ba1) 7B
+    [0x2919ba2, 0x2919baa) 8B
+    [0x2919bab, 0x2919bde) 51B
+    [0x2919bdf, 0x2919bea) 11B
+    [0x2919beb, 0x2919bf1) 6B
+    [0x2919bf2, 0x2919bf5) 3B
+    [0x2919bf6, 0x2919c02) 12B
+    [0x2919c03, 0x2919c1a) 23B
+    [0x2919c1b, 0x2919c2a) 15B
+    [0x2919c2b, 0x2919c3e) 19B
+    [0x2919c3f, 0x2919c55) 22B
+    [0x2919c57, 0x2919c79) 34B
+    [0x2919c7a, 0x2919c8e) 20B
+    [0x2919c8f, 0x2919cba) 43B
+    [0x2919cbb, 0x2919cc1) 6B
+    [0x2919cc2, 0x2919cd1) 15B
+    [0x2919cd2, 0x2919cd6) 4B
+    [0x2919cd7, 0x2919cdd) 6B
+    [0x2919cdf, 0x2919ce5) 6B
+    [0x2919ce6, 0x2919cfa) 20B
+    [0x2919cfb, 0x2919d26) 43B
+    [0x2919d27, 0x2919d2d) 6B
+    [0x2919d2e, 0x2919d3d) 15B
+    [0x2919d3e, 0x2919d42) 4B
+    [0x2919d43, 0x2919d49) 6B
+    [0x2919d4b, 0x2919d58) 13B
+    [0x2919d5c, 0x2919d98) 60B
+    [0x2cc1007, 0x2cc1008) 1B
+    [0x2cc101a, 0x2cc101b) 1B
+    [0x2cc1047, 0x2cc1048) 1B
+    [0x2cc1057, 0x2cc1058) 1B
+    [0x2cc106f, 0x2cc1070) 1B
+    [0x2cc1080, 0x2cc108d) 13B
+    [0x2cc1107, 0x2cc1108) 1B
+    [0x2cc110f, 0x2cc1110) 1B
+    [0x2cc1114, 0x2cc1117) 3B
+    [0x2cc1118, 0x2cc111e) 6B
+    [0x2cc113b, 0x2cc113c) 1B
+    [0x2cc113f, 0x2cc1140) 1B
+    [0x2cc1143, 0x2cc1144) 1B
+    [0x2cc1184, 0x2cc1188) 4B
+    [0x2cc11a8, 0x2cc11c8) 32B
+    [0x5ffffd1, 0x5ffffd3) 2B
+    [0x5ffffd9, 0x5ffffdb) 2B
+    [0x5ffffe2, 0x5ffffe4) 2B
+[ok] 10b  (B 图相对 stock 的改动区间清单)
+    完整逐段清单已留档 out\_build\diff-B-vs-stock.txt（93450 段）
+    FD 区 [0x29c1000, 0x2cc1000)：新 FD 整体放置，内部 93376 段 2929783B 与 stock 不同（stock 该处是 PE .data 残留/AVB0/零尾，被 FD 覆盖为有意）
+    FD 区之外的改动（74 段）：
+    [0x9, 0xb) 2B
+    [0x1004, 0x1007) 3B
+    [0x1012, 0x1013) 1B
+    [0x2919a00, 0x2919a22) 34B
+    [0x2919a23, 0x2919a36) 19B
+    [0x2919a37, 0x2919a39) 2B
+    [0x2919a3a, 0x2919a42) 8B
+    [0x2919a43, 0x2919a52) 15B
+    [0x2919a53, 0x2919a55) 2B
+    [0x2919a56, 0x2919a62) 12B
+    [0x2919a63, 0x2919a6e) 11B
+    [0x2919a6f, 0x2919a75) 6B
+    [0x2919a76, 0x2919a79) 3B
+    [0x2919a7a, 0x2919a86) 12B
+    [0x2919a87, 0x2919a9e) 23B
+    [0x2919a9f, 0x2919aae) 15B
+    [0x2919aaf, 0x2919ac2) 19B
+    [0x2919ac3, 0x2919ada) 23B
+    [0x2919adb, 0x2919af6) 27B
+    [0x2919af7, 0x2919b22) 43B
+    [0x2919b23, 0x2919b29) 6B
+    [0x2919b2a, 0x2919b39) 15B
+    [0x2919b3a, 0x2919b3e) 4B
+    [0x2919b3f, 0x2919b45) 6B
+    [0x2919b47, 0x2919b52) 11B
+    [0x2919b53, 0x2919b5a) 7B
+    [0x2919b5b, 0x2919b65) 10B
+    [0x2919b66, 0x2919b8e) 40B
+    [0x2919b8f, 0x2919b99) 10B
+    [0x2919b9a, 0x2919ba1) 7B
+    [0x2919ba2, 0x2919baa) 8B
+    [0x2919bab, 0x2919bde) 51B
+    [0x2919bdf, 0x2919bea) 11B
+    [0x2919beb, 0x2919bf1) 6B
+    [0x2919bf2, 0x2919bf5) 3B
+    [0x2919bf6, 0x2919c02) 12B
+    [0x2919c03, 0x2919c1a) 23B
+    [0x2919c1b, 0x2919c2a) 15B
+    [0x2919c2b, 0x2919c3e) 19B
+    [0x2919c3f, 0x2919c55) 22B
+    [0x2919c57, 0x2919c79) 34B
+    [0x2919c7a, 0x2919c8e) 20B
+    [0x2919c8f, 0x2919cba) 43B
+    [0x2919cbb, 0x2919cc1) 6B
+    [0x2919cc2, 0x2919cd1) 15B
+    [0x2919cd2, 0x2919cd6) 4B
+    [0x2919cd7, 0x2919cdd) 6B
+    [0x2919cdf, 0x2919ce5) 6B
+    [0x2919ce6, 0x2919cfa) 20B
+    [0x2919cfb, 0x2919d26) 43B
+    [0x2919d27, 0x2919d2d) 6B
+    [0x2919d2e, 0x2919d3d) 15B
+    [0x2919d3e, 0x2919d42) 4B
+    [0x2919d43, 0x2919d49) 6B
+    [0x2919d4b, 0x2919d58) 13B
+    [0x2919d5c, 0x2919d98) 60B
+    [0x2cc1007, 0x2cc1008) 1B
+    [0x2cc101a, 0x2cc101b) 1B
+    [0x2cc1047, 0x2cc1048) 1B
+    [0x2cc1057, 0x2cc1058) 1B
+    [0x2cc106f, 0x2cc1070) 1B
+    [0x2cc1080, 0x2cc108d) 13B
+    [0x2cc1107, 0x2cc1108) 1B
+    [0x2cc110f, 0x2cc1110) 1B
+    [0x2cc1114, 0x2cc1117) 3B
+    [0x2cc1118, 0x2cc111e) 6B
+    [0x2cc113b, 0x2cc113c) 1B
+    [0x2cc113f, 0x2cc1140) 1B
+    [0x2cc1143, 0x2cc1144) 1B
+    [0x2cc1184, 0x2cc1188) 4B
+    [0x2cc11a8, 0x2cc11c8) 32B
+    [0x5ffffd1, 0x5ffffd3) 2B
+    [0x5ffffd9, 0x5ffffdb) 2B
+    [0x5ffffe2, 0x5ffffe4) 2B
+[ok] 11  (AVB footer 重建（algorithm NONE）)
+    分区末尾 footer@0x5ffffc0: magic=b'AVBf' v1.0 original_image_size=0x2cc1000 vbmeta_offset=0x2cc1000 vbmeta_size=0x200
+    新 vbmeta (AVB0) @0x2cc1000；hash descriptor 覆盖 [0, 0x2cc1000)（含完整 FD 与桩）
+    avbtool 后 FD 片段仍与补丁后 FD 逐字节一致: True
+    旧 AVB0@0x2ca8000/0x2cac000 与旧 AVBf@0x5ffffc0 被覆盖（brief 有意项）；签名语义不重建（--algorithm NONE，仅结构有效），未写 vbmeta 分区、未动可信分区

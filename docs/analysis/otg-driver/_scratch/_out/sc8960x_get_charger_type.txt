@@ -1,0 +1,259 @@
+### sc8960x_get_charger_type (258 insns)
+   6870:	paciasp                                             
+   6874:	sub	sp, sp, #0x30                                   
+   6878:	str	x30, [x18], #8                                  
+   687c:	stp	x29, x30, [sp, #16]                             
+   6880:	add	x29, sp, #0x10                                  
+   6884:	stp	x20, x19, [sp, #32]                             
+   6888:	mrs	x8, sp_el0                                      
+   688c:	mov	x19, x0                                         
+   6890:	ldr	x8, [x8, #1504]                                 
+   6894:	str	x8, [sp, #8]                                    
+   6898:	ldr	w8, [x0, #716]                                  
+   689c:	cmp	w8, #0x6                                        
+   68a0:	b.hi	68cc <sc8960x_get_charger_type+0x5c>  // b.pmore
+   68a4:	adrp	x9, 0 <__cfi_check>                             ; str ?
+   68a8:	add	x9, x9, #0x0                                     ; str ?
+   68ac:	adr	x10, 68bc <sc8960x_get_charger_type+0x4c>       
+   68b0:	ldrb	w11, [x9, x8]                                  
+   68b4:	add	x10, x10, x11, lsl #2                           
+   68b8:	br	x10                                              
+   68bc:	bti	j                                               
+   68c0:	add	x8, x19, #0x2c4                                 
+   68c4:	str	xzr, [x8]                                       
+   68c8:	b	6bdc <sc8960x_get_charger_type+0x36c>             
+   68cc:	add	x8, x19, #0x2c4                                 
+   68d0:	mov	x0, x19                                         
+   68d4:	mov	w1, wzr                                         
+   68d8:	str	xzr, [x8]                                       
+   68dc:	bl	0 <__cfi_check>                                  
+   68e0:	b	6bdc <sc8960x_get_charger_type+0x36c>             
+   68e4:	bti	j                                               
+   68e8:	mov	x9, #0x3                   	// #3               
+   68ec:	add	x8, x19, #0x2c4                                 
+   68f0:	movk	x9, #0x6, lsl #32                              
+   68f4:	str	x9, [x8]                                        
+   68f8:	b	6bdc <sc8960x_get_charger_type+0x36c>             
+   68fc:	bti	j                                               
+   6900:	mov	x9, #0x2                   	// #2               
+   6904:	add	x8, x19, #0x2c4                                 
+   6908:	movk	x9, #0x5, lsl #32                              
+   690c:	str	x9, [x8]                                        
+   6910:	b	6bdc <sc8960x_get_charger_type+0x36c>             
+   6914:	bti	j                                               
+   6918:	mov	x9, #0x14                  	// #20              
+   691c:	add	x8, x19, #0x2c4                                 
+   6920:	movk	x9, #0x14, lsl #32                             
+   6924:	mov	x0, x19                                         
+   6928:	str	x9, [x8]                                        
+   692c:	bl	0 <__cfi_check>                                  
+   6930:	cmp	w0, #0x4                                        
+   6934:	b.ne	6940 <sc8960x_get_charger_type+0xd0>  // b.any 
+   6938:	ldrb	w8, [x19, #731]                                
+   693c:	cbz	w8, 6a18 <sc8960x_get_charger_type+0x1a8>       
+   6940:	adrp	x1, 0 <__cfi_check>                             ; str 'PROFILE_CHG_VOTER'
+   6944:	ldr	x0, [x19, #1288]                                
+   6948:	add	x1, x1, #0x0                                     ; str 'PROFILE_CHG_VOTER'
+   694c:	mov	w2, #0x1                   	// #1               
+   6950:	mov	w3, #0x190                 	// #400             
+   6954:	bl	0 <vote>                                          ; vote
+   6958:	ldr	x0, [x19, #16]                                  
+   695c:	add	x2, sp, #0x4                                    
+   6960:	mov	w1, #0x81                  	// #129              ; imm 0x0x81
+   6964:	str	wzr, [sp, #4]                                   
+   6968:	bl	0 <regmap_read>                                   ; regmap_read
+   696c:	cbz	w0, 6978 <sc8960x_get_charger_type+0x108>       
+   6970:	mov	x0, x19                                         
+   6974:	bl	0 <__cfi_check>                                  
+   6978:	ldr	x0, [x19, #600]                                  ; [F72] REG 0x81[7:5]
+   697c:	mov	w1, #0xffffffff            	// #-1               ; imm 0x0xffffffff
+   6980:	mov	w2, #0x6                   	// #6               
+   6984:	mov	x3, xzr                                         
+   6988:	mov	w4, wzr                                         
+   698c:	mov	w5, wzr                                         
+   6990:	bl	0 <regmap_field_update_bits_base>                 ; regmap_field_update_bits_base  <-- uses [F72] REG 0x81[7:5]
+   6994:	tbz	w0, #31, 69b0 <sc8960x_get_charger_type+0x140>  
+   6998:	adrp	x1, 0 <__cfi_check>                             ; str 'sc8960x read field %d fail: %d\n'
+   699c:	mov	w3, w0                                          
+   69a0:	ldr	x0, [x19]                                       
+   69a4:	add	x1, x1, #0x0                                     ; str 'sc8960x read field %d fail: %d\n'
+   69a8:	mov	w2, #0x48                  	// #72              
+   69ac:	bl	0 <_dev_err>                                      ; _dev_err
+   69b0:	ldr	x0, [x19, #592]                                  ; [F71] REG 0x81[4:2]
+   69b4:	mov	w1, #0xffffffff            	// #-1               ; imm 0x0xffffffff
+   69b8:	mov	w2, #0x2                   	// #2               
+   69bc:	mov	x3, xzr                                         
+   69c0:	mov	w4, wzr                                         
+   69c4:	mov	w5, wzr                                         
+   69c8:	bl	0 <regmap_field_update_bits_base>                 ; regmap_field_update_bits_base  <-- uses [F71] REG 0x81[4:2]
+   69cc:	tbz	w0, #31, 69e8 <sc8960x_get_charger_type+0x178>  
+   69d0:	adrp	x1, 0 <__cfi_check>                             ; str 'sc8960x read field %d fail: %d\n'
+   69d4:	mov	w3, w0                                          
+   69d8:	ldr	x0, [x19]                                       
+   69dc:	add	x1, x1, #0x0                                     ; str 'sc8960x read field %d fail: %d\n'
+   69e0:	mov	w2, #0x47                  	// #71              
+   69e4:	bl	0 <_dev_err>                                      ; _dev_err
+   69e8:	ldr	x0, [x19, #16]                                  
+   69ec:	add	x2, sp, #0x4                                    
+   69f0:	mov	w1, #0x81                  	// #129              ; imm 0x0x81
+   69f4:	bl	0 <regmap_read>                                   ; regmap_read
+   69f8:	adrp	x0, 0 <__cfi_check>                             ; str '\x013%s ----> reg 81 = 0x%02x\n'
+   69fc:	adrp	x1, 0 <__cfi_check>                             ; str 'sc8960x_soft_enable_hvdcp'
+   6a00:	ldr	w2, [sp, #4]                                    
+   6a04:	add	x0, x0, #0x0                                     ; str '\x013%s ----> reg 81 = 0x%02x\n'
+   6a08:	add	x1, x1, #0x0                                     ; str 'sc8960x_soft_enable_hvdcp'
+   6a0c:	bl	0 <_printk>                                       ; _printk
+   6a10:	mov	x0, x19                                         
+   6a14:	bl	0 <__cfi_check>                                  
+   6a18:	mov	w0, #0x64                  	// #100             
+   6a1c:	bl	0 <msleep>                                        ; msleep
+   6a20:	adrp	x1, 0 <__cfi_check>                             ; str 'vbus_adc'
+   6a24:	ldr	x0, [x19]                                       
+   6a28:	add	x1, x1, #0x0                                     ; str 'vbus_adc'
+   6a2c:	str	wzr, [sp, #4]                                   
+   6a30:	bl	0 <iio_channel_get>                               ; iio_channel_get
+   6a34:	cbz	x0, 6b68 <sc8960x_get_charger_type+0x2f8>       
+   6a38:	cmn	x0, #0xfff                                      
+   6a3c:	b.cs	6b68 <sc8960x_get_charger_type+0x2f8>  // b.hs, b.nlast
+   6a40:	add	x1, sp, #0x4                                    
+   6a44:	bl	0 <iio_read_channel_processed>                    ; iio_read_channel_processed
+   6a48:	tbz	w0, #31, 6c30 <sc8960x_get_charger_type+0x3c0>  
+   6a4c:	mov	w1, w0                                          
+   6a50:	adrp	x0, 0 <__cfi_check>                             ; str "\x013[%s] Couldn't get iio vbus_voltage, ret = %d\n"
+   6a54:	add	x0, x0, #0x0                                     ; str "\x013[%s] Couldn't get iio vbus_voltage, ret = %d\n"
+   6a58:	bl	0 <_printk>                                       ; _printk
+   6a5c:	b	6b74 <sc8960x_get_charger_type+0x304>             
+   6a60:	bti	j                                               
+   6a64:	mov	x9, #0x1                   	// #1               
+   6a68:	add	x8, x19, #0x2c4                                 
+   6a6c:	movk	x9, #0x4, lsl #32                              
+   6a70:	str	x9, [x8]                                        
+   6a74:	b	6bdc <sc8960x_get_charger_type+0x36c>             
+   6a78:	bti	j                                               
+   6a7c:	ldr	w20, [x19, #888]                                
+   6a80:	add	x8, x19, #0x2c4                                 
+   6a84:	mov	x9, #0x1700000000          	// #98784247808     
+   6a88:	cmp	w20, #0x4                                       
+   6a8c:	str	x9, [x8]                                        
+   6a90:	b.gt	6bc0 <sc8960x_get_charger_type+0x350>          
+   6a94:	adrp	x1, 0 <__cfi_check>                             ; str 'bbc'
+   6a98:	ldr	x0, [x19, #2400]                                
+   6a9c:	add	x1, x1, #0x0                                     ; str 'bbc'
+   6aa0:	strb	wzr, [x19, #721]                               
+   6aa4:	bl	0 <strcmp>                                        ; strcmp
+   6aa8:	cbnz	w0, 6ae0 <sc8960x_get_charger_type+0x270>      
+   6aac:	adrp	x1, 0 <__cfi_check>                             ; str '%s:chg-type UNKNOWN,retry force detect!!\n'
+   6ab0:	adrp	x2, 0 <__cfi_check>                             ; str 'sc8960x_get_charger_type'
+   6ab4:	ldr	x0, [x19]                                       
+   6ab8:	add	x1, x1, #0x0                                     ; str '%s:chg-type UNKNOWN,retry force detect!!\n'
+   6abc:	add	x2, x2, #0x0                                     ; str 'sc8960x_get_charger_type'
+   6ac0:	bl	0 <_dev_info>                                     ; _dev_info
+   6ac4:	adrp	x8, 0 <system_wq>                               ; system_wq
+   6ac8:	add	x2, x19, #0x2f0                                 
+   6acc:	mov	w0, #0x20                  	// #32              
+   6ad0:	mov	w3, #0x1f4                 	// #500             
+   6ad4:	ldr	x1, [x8]                                         ; system_wq
+   6ad8:	bl	0 <queue_delayed_work_on>                         ; queue_delayed_work_on
+   6adc:	ldr	w20, [x19, #888]                                
+   6ae0:	cmp	w20, #0x2                                       
+   6ae4:	b.lt	6bdc <sc8960x_get_charger_type+0x36c>  // b.tstop
+   6ae8:	mov	x9, #0x17                  	// #23              
+   6aec:	add	x8, x19, #0x2c4                                 
+   6af0:	movk	x9, #0x17, lsl #32                             
+   6af4:	str	x9, [x8]                                        
+   6af8:	b	6bdc <sc8960x_get_charger_type+0x36c>             
+   6afc:	bti	j                                               
+   6b00:	ldr	w8, [x19, #888]                                 
+   6b04:	mov	x10, #0x17                  	// #23             
+   6b08:	add	x9, x19, #0x2c4                                 
+   6b0c:	movk	x10, #0x17, lsl #32                            
+   6b10:	cmp	w8, #0x4                                        
+   6b14:	str	x10, [x9]                                       
+   6b18:	b.gt	6bd4 <sc8960x_get_charger_type+0x364>          
+   6b1c:	adrp	x1, 0 <__cfi_check>                             ; str 'bbc'
+   6b20:	ldr	x0, [x19, #2400]                                
+   6b24:	add	x1, x1, #0x0                                     ; str 'bbc'
+   6b28:	strb	wzr, [x19, #721]                               
+   6b2c:	bl	0 <strcmp>                                        ; strcmp
+   6b30:	cbnz	w0, 6bdc <sc8960x_get_charger_type+0x36c>      
+   6b34:	adrp	x1, 0 <__cfi_check>                             ; str '%s:chg-type NONSTAND,retry force detect!!\n'
+   6b38:	adrp	x2, 0 <__cfi_check>                             ; str 'sc8960x_get_charger_type'
+   6b3c:	ldr	x0, [x19]                                       
+   6b40:	add	x1, x1, #0x0                                     ; str '%s:chg-type NONSTAND,retry force detect!!\n'
+   6b44:	add	x2, x2, #0x0                                     ; str 'sc8960x_get_charger_type'
+   6b48:	bl	0 <_dev_info>                                     ; _dev_info
+   6b4c:	adrp	x8, 0 <system_wq>                               ; system_wq
+   6b50:	add	x2, x19, #0x2f0                                 
+   6b54:	mov	w0, #0x20                  	// #32              
+   6b58:	mov	w3, #0xfa                  	// #250             
+   6b5c:	ldr	x1, [x8]                                         ; system_wq
+   6b60:	bl	0 <queue_delayed_work_on>                         ; queue_delayed_work_on
+   6b64:	b	6bdc <sc8960x_get_charger_type+0x36c>             
+   6b68:	adrp	x0, 0 <__cfi_check>                             ; str '\x013Error iio_channel_get sc8960x_get_vbus_volt\n'
+   6b6c:	add	x0, x0, #0x0                                     ; str '\x013Error iio_channel_get sc8960x_get_vbus_volt\n'
+   6b70:	bl	0 <_printk>                                       ; _printk
+   6b74:	mov	w8, #0xffffffc3            	// #-61             
+   6b78:	str	w8, [x19, #2608]                                
+   6b7c:	mov	x9, #0x2                   	// #2               
+   6b80:	adrp	x1, 0 <__cfi_check>                             ; str '%s enable hvdcp failed,make chag_type to dcp\n'
+   6b84:	adrp	x2, 0 <__cfi_check>                             ; str 'sc8960x_get_charger_type'
+   6b88:	add	x8, x19, #0x2c4                                 
+   6b8c:	movk	x9, #0x5, lsl #32                              
+   6b90:	ldr	x0, [x19]                                       
+   6b94:	add	x1, x1, #0x0                                     ; str '%s enable hvdcp failed,make chag_type to dcp\n'
+   6b98:	add	x2, x2, #0x0                                     ; str 'sc8960x_get_charger_type'
+   6b9c:	str	x9, [x8]                                        
+   6ba0:	bl	0 <_dev_info>                                     ; _dev_info
+   6ba4:	adrp	x1, 0 <__cfi_check>                             ; str '%s enable hvdcp successfully\n'
+   6ba8:	adrp	x2, 0 <__cfi_check>                             ; str 'sc8960x_get_charger_type'
+   6bac:	ldr	x0, [x19]                                       
+   6bb0:	add	x1, x1, #0x0                                     ; str '%s enable hvdcp successfully\n'
+   6bb4:	add	x2, x2, #0x0                                     ; str 'sc8960x_get_charger_type'
+   6bb8:	bl	0 <_dev_info>                                     ; _dev_info
+   6bbc:	b	6bdc <sc8960x_get_charger_type+0x36c>             
+   6bc0:	mov	w8, #0x17                  	// #23              
+   6bc4:	mov	w9, #0x1                   	// #1               
+   6bc8:	str	w8, [x19, #708]                                 
+   6bcc:	strb	w9, [x19, #721]                                
+   6bd0:	b	6bdc <sc8960x_get_charger_type+0x36c>             
+   6bd4:	mov	w8, #0x1                   	// #1               
+   6bd8:	strb	w8, [x19, #721]                                
+   6bdc:	adrp	x1, 0 <__cfi_check>                             ; str ?
+   6be0:	adrp	x2, 0 <__cfi_check>                             ; str 'sc8960x_get_charger_type'
+   6be4:	ldr	x0, [x19]                                       
+   6be8:	add	x1, x1, #0x0                                     ; str ?
+   6bec:	ldr	w3, [x19, #716]                                 
+   6bf0:	add	x2, x2, #0x0                                     ; str 'sc8960x_get_charger_type'
+   6bf4:	ldr	w4, [x19, #712]                                 
+   6bf8:	ldr	w5, [x19, #888]                                 
+   6bfc:	ldrb	w6, [x19, #721]                                
+   6c00:	bl	0 <_dev_info>                                     ; _dev_info
+   6c04:	mrs	x8, sp_el0                                      
+   6c08:	ldr	x8, [x8, #1504]                                 
+   6c0c:	ldr	x9, [sp, #8]                                    
+   6c10:	cmp	x8, x9                                          
+   6c14:	b.ne	6c70 <sc8960x_get_charger_type+0x400>  // b.any
+   6c18:	ldp	x20, x19, [sp, #32]                             
+   6c1c:	ldp	x29, x30, [sp, #16]                             
+   6c20:	ldr	x30, [x18, #-8]!                                
+   6c24:	add	sp, sp, #0x30                                   
+   6c28:	autiasp                                             
+   6c2c:	ret                                                 
+   6c30:	ldr	w8, [sp, #4]                                    
+   6c34:	mov	w9, #0x171                 	// #369             
+   6c38:	mul	w8, w8, w9                                      
+   6c3c:	mov	w9, #0x20d3                	// #8403            
+   6c40:	movk	w9, #0xd20d, lsl #16                           
+   6c44:	smull	x9, w8, w9                                    
+   6c48:	lsr	x9, x9, #32                                     
+   6c4c:	add	w9, w9, w8                                      
+   6c50:	asr	w10, w9, #5                                     
+   6c54:	add	w9, w10, w9, lsr #31                            
+   6c58:	mov	w10, #0x8e7f                	// #36479          
+   6c5c:	movk	w10, #0xdf2, lsl #16                           
+   6c60:	cmp	w8, w10                                         
+   6c64:	str	w9, [x19, #2608]                                
+   6c68:	b.le	6b7c <sc8960x_get_charger_type+0x30c>          
+   6c6c:	b	6ba4 <sc8960x_get_charger_type+0x334>             
+   6c70:	bl	0 <__stack_chk_fail>                              ; __stack_chk_fail
+                                                             

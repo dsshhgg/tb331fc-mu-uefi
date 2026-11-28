@@ -1,0 +1,38 @@
+## @file
+#  Tb331fcOtgDxe - USB OTG host mode (5 V VBUS, Type-C data path) for TB331FC.
+#
+#  Talks GENI I2C directly (polled FIFO) to the SC89601D chargers, the FSA4480
+#  analog switch and the RT1711H port controller. See Tb331fcOtgDxe.c and
+#  REPORT.md for the register evidence.
+#
+#  SPDX-License-Identifier: BSD-2-Clause-Patent
+##
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = Tb331fcOtgDxe
+  FILE_GUID                      = 3C7E1A54-9B2D-4E61-8F03-5A6D2C4B9E17
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = Tb331fcOtgEntry
+
+[Sources]
+  Tb331fcOtgDxe.c
+  Tb331fcOtg.h
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+
+[LibraryClasses]
+  BaseLib
+  BaseMemoryLib
+  DebugLib
+  IoLib
+  TimerLib
+  UefiDriverEntryPoint
+  UefiBootServicesTableLib
+  UefiLib
+  PrintLib
+
+[Depex]
+  TRUE

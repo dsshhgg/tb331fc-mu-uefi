@@ -1,0 +1,149 @@
+
+main.code01.from-img.bin:     file format binary
+
+
+Disassembly of section .data:
+
+0000000000000000 <.data>:
+   0:	fa405a4d 	ccmp	x18, #0x0, #0xd, pl	// pl = nfrst
+   4:	14a4627f 	b	0x2918a00
+
+main.stub.from-img.bin:     file format binary
+
+
+Disassembly of section .data:
+
+0000000002918a00 <.data>:
+ 2918a00:	d53b4231 	mrs	x17, daif
+ 2918a04:	d5034fdf 	msr	daifset, #0xf
+ 2918a08:	d5033fdf 	isb
+ 2918a0c:	52bfffec 	mov	w12, #0xffff0000            	// #-65536
+ 2918a10:	72801fec 	movk	w12, #0xff
+ 2918a14:	aa0c818c 	orr	x12, x12, x12, lsl #32
+ 2918a18:	d2ab800e 	mov	x14, #0x5c000000            	// #1543503872
+ 2918a1c:	d2a001eb 	mov	x11, #0xf0000               	// #983040
+ 2918a20:	a88131cc 	stp	x12, x12, [x14], #16
+ 2918a24:	d100056b 	sub	x11, x11, #0x1
+ 2918a28:	b5ffffcb 	cbnz	x11, 0x2918a20
+ 2918a2c:	9280000c 	mov	x12, #0xffffffffffffffff    	// #-1
+ 2918a30:	d2ab800e 	mov	x14, #0x5c000000            	// #1543503872
+ 2918a34:	d282000b 	mov	x11, #0x1000                	// #4096
+ 2918a38:	a88131cc 	stp	x12, x12, [x14], #16
+ 2918a3c:	d100056b 	sub	x11, x11, #0x1
+ 2918a40:	b5ffffcb 	cbnz	x11, 0x2918a38
+ 2918a44:	d5033f9f 	dsb	sy
+ 2918a48:	d2ab800e 	mov	x14, #0x5c000000            	// #1543503872
+ 2918a4c:	d2ab9e0d 	mov	x13, #0x5cf00000            	// #1559232512
+ 2918a50:	d50b7e2e 	dc	civac, x14
+ 2918a54:	910101ce 	add	x14, x14, #0x40
+ 2918a58:	ca0d01d0 	eor	x16, x14, x13
+ 2918a5c:	b5ffffb0 	cbnz	x16, 0x2918a50
+ 2918a60:	d5033f9f 	dsb	sy
+ 2918a64:	d53be00a 	mrs	x10, cntfrq_el0
+ 2918a68:	3400014a 	cbz	w10, 0x2918a90
+ 2918a6c:	d37ff94a 	lsl	x10, x10, #1
+ 2918a70:	d53be02b 	mrs	x11, cntpct_el0
+ 2918a74:	d2a8000f 	mov	x15, #0x40000000            	// #1073741824
+ 2918a78:	d53be02d 	mrs	x13, cntpct_el0
+ 2918a7c:	cb0b01ae 	sub	x14, x13, x11
+ 2918a80:	cb0a01ce 	sub	x14, x14, x10
+ 2918a84:	b6f8006e 	tbz	x14, #63, 0x2918a90
+ 2918a88:	d10005ef 	sub	x15, x15, #0x1
+ 2918a8c:	b5ffff6f 	cbnz	x15, 0x2918a78
+ 2918a90:	14000001 	b	0x2918a94
+ 2918a94:	10000049 	adr	x9, 0x2918a9c
+ 2918a98:	d61f0120 	br	x9
+ 2918a9c:	d503249f 	bti	j
+ 2918aa0:	d538424a 	mrs	x10, currentel
+ 2918aa4:	d342fd49 	lsr	x9, x10, #2
+ 2918aa8:	d2400129 	eor	x9, x9, #0x1
+ 2918aac:	b4000189 	cbz	x9, 0x2918adc
+ 2918ab0:	d2400529 	eor	x9, x9, #0x3
+ 2918ab4:	b40000e9 	cbz	x9, 0x2918ad0
+ 2918ab8:	d2400129 	eor	x9, x9, #0x1
+ 2918abc:	b50002a9 	cbnz	x9, 0x2918b10
+ 2918ac0:	d53e100a 	mrs	x10, sctlr_el3
+ 2918ac4:	52bfe00b 	mov	w11, #0xff000000            	// #-16777216
+ 2918ac8:	729fffeb 	movk	w11, #0xffff
+ 2918acc:	14000007 	b	0x2918ae8
+ 2918ad0:	d53c100a 	mrs	x10, sctlr_el2
+ 2918ad4:	1280000b 	mov	w11, #0xffffffff            	// #-1
+ 2918ad8:	14000004 	b	0x2918ae8
+ 2918adc:	d538100a 	mrs	x10, sctlr_el1
+ 2918ae0:	52bfe00b 	mov	w11, #0xff000000            	// #-16777216
+ 2918ae4:	729fe00b 	movk	w11, #0xff00
+ 2918ae8:	52bfe80c 	mov	w12, #0xff400000            	// #-12582912
+ 2918aec:	7288080c 	movk	w12, #0x4040
+ 2918af0:	2a0c03ed 	mov	w13, w12
+ 2918af4:	3600006a 	tbz	w10, #0, 0x2918b00
+ 2918af8:	52bfffec 	mov	w12, #0xffff0000            	// #-65536
+ 2918afc:	72801fec 	movk	w12, #0xff
+ 2918b00:	3610010a 	tbz	w10, #2, 0x2918b20
+ 2918b04:	52bfffed 	mov	w13, #0xffff0000            	// #-65536
+ 2918b08:	7290000d 	movk	w13, #0x8000
+ 2918b0c:	14000005 	b	0x2918b20
+ 2918b10:	52bfffeb 	mov	w11, #0xffff0000            	// #-65536
+ 2918b14:	52bff00c 	mov	w12, #0xff800000            	// #-8388608
+ 2918b18:	7290100c 	movk	w12, #0x8080
+ 2918b1c:	2a0c03ed 	mov	w13, w12
+ 2918b20:	aa0b816b 	orr	x11, x11, x11, lsl #32
+ 2918b24:	aa0c818c 	orr	x12, x12, x12, lsl #32
+ 2918b28:	aa0d81ad 	orr	x13, x13, x13, lsl #32
+ 2918b2c:	d2bfe00a 	mov	x10, #0xff000000            	// #4278190080
+ 2918b30:	aa0a814a 	orr	x10, x10, x10, lsl #32
+ 2918b34:	d2ab800e 	mov	x14, #0x5c000000            	// #1543503872
+ 2918b38:	d2ab9e10 	mov	x16, #0x5cf00000            	// #1559232512
+ 2918b3c:	d288000f 	mov	x15, #0x4000                	// #16384
+ 2918b40:	a8812dcb 	stp	x11, x11, [x14], #16
+ 2918b44:	d10005ef 	sub	x15, x15, #0x1
+ 2918b48:	b5ffffcf 	cbnz	x15, 0x2918b40
+ 2918b4c:	d288000f 	mov	x15, #0x4000                	// #16384
+ 2918b50:	a88131cc 	stp	x12, x12, [x14], #16
+ 2918b54:	d10005ef 	sub	x15, x15, #0x1
+ 2918b58:	b5ffffcf 	cbnz	x15, 0x2918b50
+ 2918b5c:	d288000f 	mov	x15, #0x4000                	// #16384
+ 2918b60:	a88129ca 	stp	x10, x10, [x14], #16
+ 2918b64:	d10005ef 	sub	x15, x15, #0x1
+ 2918b68:	b5ffffcf 	cbnz	x15, 0x2918b60
+ 2918b6c:	d288000f 	mov	x15, #0x4000                	// #16384
+ 2918b70:	a88135cd 	stp	x13, x13, [x14], #16
+ 2918b74:	d10005ef 	sub	x15, x15, #0x1
+ 2918b78:	b5ffffcf 	cbnz	x15, 0x2918b70
+ 2918b7c:	ca1001cf 	eor	x15, x14, x16
+ 2918b80:	b5fffdef 	cbnz	x15, 0x2918b3c
+ 2918b84:	d5033f9f 	dsb	sy
+ 2918b88:	d2ab800e 	mov	x14, #0x5c000000            	// #1543503872
+ 2918b8c:	d2ab9e0d 	mov	x13, #0x5cf00000            	// #1559232512
+ 2918b90:	d50b7e2e 	dc	civac, x14
+ 2918b94:	910101ce 	add	x14, x14, #0x40
+ 2918b98:	ca0d01d0 	eor	x16, x14, x13
+ 2918b9c:	b5ffffb0 	cbnz	x16, 0x2918b90
+ 2918ba0:	d5033f9f 	dsb	sy
+ 2918ba4:	14000001 	b	0x2918ba8
+ 2918ba8:	d53be00a 	mrs	x10, cntfrq_el0
+ 2918bac:	3400014a 	cbz	w10, 0x2918bd4
+ 2918bb0:	d37ff94a 	lsl	x10, x10, #1
+ 2918bb4:	d53be02b 	mrs	x11, cntpct_el0
+ 2918bb8:	d2a8000f 	mov	x15, #0x40000000            	// #1073741824
+ 2918bbc:	d53be02d 	mrs	x13, cntpct_el0
+ 2918bc0:	cb0b01ae 	sub	x14, x13, x11
+ 2918bc4:	cb0a01ce 	sub	x14, x14, x10
+ 2918bc8:	b6f8006e 	tbz	x14, #63, 0x2918bd4
+ 2918bcc:	d10005ef 	sub	x15, x15, #0x1
+ 2918bd0:	b5ffff6f 	cbnz	x15, 0x2918bbc
+ 2918bd4:	d51b4231 	msr	daif, x17
+ 2918bd8:	d5033fdf 	isb
+ 2918bdc:	17f0dd09 	b	0x2550000
+
+main.primary.from-img.bin:     file format binary
+
+
+Disassembly of section .data:
+
+0000000002550000 <.data>:
+ 2550000:	94000008 	bl	0x2550020
+ 2550004:	97b54bff 	bl	0x12a3000
+ 2550008:	90fed597 	adrp	x23, 0x0
+ 255000c:	924052f7 	and	x23, x23, #0x1fffff
+ 2550010:	97b54c84 	bl	0x12a3220
+ 2550014:	9400000b 	bl	0x2550040

@@ -1,0 +1,91 @@
+== 1. active panel node (DTBO overlay, p255_hx83102j_fhd_video) ==
+dtbo_01_0x954D.dts:1767: node starts here (76 lines)
+  qcom,mdss-dsi-panel-name: "hx83102j video mode dsi boe panel"
+  qcom,mdss-dsi-panel-type: "dsi_video_mode"
+  qcom,mdss-dsi-traffic-mode: "non_burst_sync_event"
+  qcom,mdss-dsi-panel-orientation: "180"
+  qcom,mdss-dsi-panel-framerate: <0x5a>
+  qcom,mdss-dsi-panel-width: <0x4b0>
+  qcom,mdss-dsi-panel-height: <0x780>
+  qcom,mdss-dsi-h-front-porch: <0xb9>
+  qcom,mdss-dsi-h-back-porch: <0x28>
+  qcom,mdss-dsi-h-pulse-width: <0x14>
+  qcom,mdss-dsi-v-front-porch: <0x76>
+  qcom,mdss-dsi-v-back-porch: <0x0c>
+  qcom,mdss-dsi-v-pulse-width: <0x08>
+  qcom,mdss-dsc-slice-width: <0x258>
+  qcom,mdss-dsc-slice-height: <0x14>
+  qcom,mdss-dsi-lane-0-state: ABSENT
+  timing@ indices present in this node: ['0']
+  framerate entries in this node: ['0x5a']
+  lane-state flags in this node: ['qcom,mdss-dsi-lane-3-state', 'qcom,mdss-dsi-lane-2-state', 'qcom,mdss-dsi-lane-1-state', 'qcom,mdss-dsi-lane-0-state']
+
+== 2. recomputed totals ==
+  htotal = 1445  (1200 + 185 + 40 + 20)
+  vtotal = 2058  (1920 + 118 + 12 + 8)
+  pixel clock @ 90 Hz = 267642900 Hz
+  pixel clock @ 60 Hz  = 178428600 Hz  (same porches, NOT a panel timing)
+  vsync period @ 90 Hz = 11111111.11 ns
+  vsync period @ 60 Hz  = 16666666.67 ns
+  ratio 90:60 = 1.500  (60 fps source on 90 Hz panel -> alternating 11111111.1/22222222.2 ns presents)
+
+== 3. XBL (display driver actually consuming the timings) ==
+  DXE_Panel_p255_hx83102j_fhd_video.xml:34: <DSIRefreshRate>0x5A0000</DSIRefreshRate>
+  DXE_Panel_p255_hx83102j_fhd_video.xml:40: <DSIDSCSliceWidth>600</DSIDSCSliceWidth>
+  DXE_Panel_p255_hx83102j_fhd_video.xml:41: <DSIDSCSliceHeight>20</DSIDSCSliceHeight>
+  DXE_Panel_p255_hx83102j_fhd_video.xml:30: <DSILanes>4</DSILanes>
+  DXE_Panel_p255_hx83102j_fhd_video.xml:29: <DSITrafficMode>1</DSITrafficMode>
+  DXE_Panel_p255_hx83102j_fhd_video.xml:6: <HorizontalActive>1200</HorizontalActive>
+  DXE_Panel_p255_hx83102j_fhd_video.xml:13: <VerticalActive>1920</VerticalActive>
+
+== 4. runtime evidence from the shipped port image ==
+  dmesg_key2.txt:3: [    0.000000] Kernel command line: stack_depot_disable=on kasan.stacktrace=off kvm-arm.mode=protected cgroup_disable=pressure lpm_levels.sleep_disabled=1 console=ttyMSM0,115200n8 msm_rtb.filter=0x237 l
+  dmesg_key2.txt:211: [    5.994050] [drm:dsi_display_bind [msm_drm]] [msm-dsi-info]: Successfully bind display panel 'qcom,mdss_dsi_panel_p255_hx83102j_fhd_video '
+  dmesg_key2.txt:567: [   36.671311] [drm:dsi_display_set_mode [msm_drm]] [msm-dsi-info]: mdp_transfer_time=0, hactive=1200, vactive=1920, fps=90, clk_rate=0
+  dmesg_key2.txt:567: [   36.671311] [drm:dsi_display_set_mode [msm_drm]] [msm-dsi-info]: mdp_transfer_time=0, hactive=1200, vactive=1920, fps=90, clk_rate=0
+  display.txt:1: Physical size: 1200x1920
+
+== 5. refresh/frame-rate properties by tree ==
+-- port_getprop (getprop.txt) --
+  getprop.txt:1815: [ro.surface_flinger.game_default_frame_rate_override]: [60]
+  getprop.txt:1060: [persist.sys.smartpower.limit.max.refresh.rate]: [120]
+  getprop.txt:2124: [vendor.display.enable_optimize_refresh]: [1]
+  getprop.txt:2115: [vendor.display.disable_idle_time_hdr]: [1]
+  getprop.txt:1821: [ro.surface_flinger.set_touch_timer_ms]: [200]
+-- port_props_hw2 (props.txt) --
+  props.txt:418: [vendor.display.enable_optimize_refresh]: [1]
+  props.txt:409: [vendor.display.disable_idle_time_hdr]: [1]
+  props.txt:301: [ro.surface_flinger.set_touch_timer_ms]: [200]
+-- zui16_recovery_prop (r16__prop.default) --
+  r16__prop.default:294: ro.config.lgsi.default_refreshrate=0
+  r16__prop.default:579: vendor.display.enable_optimize_refresh=1
+  r16__prop.default:284: ro.surface_flinger.set_idle_timer_ms=2000
+  r16__prop.default:288: ro.surface_flinger.set_refresh_timer_ms=200
+  r16__prop.default:286: ro.surface_flinger.set_touch_timer_ms=2000
+-- zui17_recovery_prop (r17__prop.default) --
+  r17__prop.default:308: ro.surface_flinger.game_default_frame_rate_override=60
+  r17__prop.default:467: ro.surface_flinger.enable_frame_rate_override=false
+  r17__prop.default:314: ro.config.lgsi.default_refreshrate=120
+  r17__prop.default:315: ro.config.lgsi.surface_flinger.available_refreshrates=0
+  r17__prop.default:316: ro.config.lgsi.surface_flinger.widen_range_default=0
+  r17__prop.default:645: vendor.display.enable_optimize_refresh=1
+  r17__prop.default:302: ro.surface_flinger.set_idle_timer_ms=2000
+  r17__prop.default:306: ro.surface_flinger.set_refresh_timer_ms=200
+  r17__prop.default:304: ro.surface_flinger.set_touch_timer_ms=2000
+-- zui16_vendor_build (vendor_build.prop) --
+  vendor_build.prop:278: vendor.display.enable_optimize_refresh=1
+  vendor_build.prop:282: vendor.display.disable_idle_time_video=1
+  vendor_build.prop:105: ro.surface_flinger.set_touch_timer_ms=200
+-- zui16_system_build (system_build.prop) --
+  system_build.prop:259: ro.surface_flinger.game_default_frame_rate_override=60
+-- port_system_build (system_build.prop) --
+  system_build.prop:259: ro.surface_flinger.game_default_frame_rate_override=60
+
+== 6. ZUI17 stock prop.default refresh block (for contrast) ==
+  r17__prop.default:308: ro.surface_flinger.game_default_frame_rate_override=60
+  r17__prop.default:314: ro.config.lgsi.default_refreshrate=120
+  r17__prop.default:315: ro.config.lgsi.surface_flinger.available_refreshrates=0
+  r17__prop.default:316: ro.config.lgsi.surface_flinger.widen_range_default=0
+  r17__prop.default:317: ro.config.lgsi.surface_flinger.widen_range_altered=0
+  r17__prop.default:388: ro.surface_flinger.game_default_frame_rate_override=60
+  r17__prop.default:467: ro.surface_flinger.enable_frame_rate_override=false

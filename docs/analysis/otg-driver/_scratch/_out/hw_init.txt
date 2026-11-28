@@ -1,0 +1,268 @@
+### sc8960x_hw_init: 267 instructions
+   1560:	paciasp
+   1564:	sub	sp, sp, #0xf0
+   1568:	str	x30, [x18], #8
+   156c:	stp	x29, x30, [sp, #176]
+   1570:	add	x29, sp, #0xb0
+   1574:	str	x23, [sp, #192]
+   1578:	stp	x22, x21, [sp, #208]
+   157c:	stp	x20, x19, [sp, #224]
+   1580:	mrs	x8, sp_el0
+   1584:	mov	w9, #0x3                   	// #3
+   1588:	ldr	x8, [x8, #1504]
+   158c:	mov	w10, #0x7                   	// #7
+   1590:	mov	x19, x0
+   1594:	mov	x22, xzr
+   1598:	add	x23, sp, #0x10
+   159c:	stur	x8, [x29, #-8]
+   15a0:	ldr	w8, [x0, #608]
+   15a4:	ldr	w11, [x0, #612]
+   15a8:	stp	w9, w8, [sp, #16]
+   15ac:	mov	w9, #0x8                   	// #8
+   15b0:	ldr	w8, [x0, #616]
+   15b4:	stp	w10, w11, [sp, #24]
+   15b8:	mov	w10, #0xb                   	// #11
+   15bc:	ldr	w11, [x0, #620]
+   15c0:	stp	w9, w8, [sp, #32]
+   15c4:	mov	w8, #0xc                   	// #12
+   15c8:	ldr	w9, [x0, #624]
+   15cc:	stp	w10, w11, [sp, #40]
+   15d0:	mov	w10, #0xe                   	// #14
+   15d4:	ldr	w11, [x0, #632]
+   15d8:	stp	w8, w9, [sp, #48]
+   15dc:	mov	w8, #0xf                   	// #15
+   15e0:	ldr	w9, [x0, #636]
+   15e4:	stp	w10, w11, [sp, #56]
+   15e8:	mov	w10, #0x10                  	// #16
+   15ec:	ldr	w11, [x0, #640]
+   15f0:	stp	w8, w9, [sp, #64]
+   15f4:	mov	w8, #0x11                  	// #17
+   15f8:	ldr	w9, [x0, #644]
+   15fc:	stp	w10, w11, [sp, #72]
+   1600:	mov	w10, #0x12                  	// #18
+   1604:	ldr	w11, [x0, #648]
+   1608:	stp	w8, w9, [sp, #80]
+   160c:	mov	w8, #0x13                  	// #19
+   1610:	ldr	w9, [x0, #652]
+   1614:	stp	w10, w11, [sp, #88]
+   1618:	mov	w10, #0x16                  	// #22
+   161c:	ldr	w11, [x0, #656]
+   1620:	stp	w8, w9, [sp, #96]
+   1624:	mov	w8, #0x9                   	// #9
+   1628:	ldr	w9, [x0, #660]
+   162c:	stp	w10, w11, [sp, #104]
+   1630:	mov	w10, #0x1f                  	// #31
+   1634:	ldr	w11, [x0, #668]
+   1638:	stp	w8, w9, [sp, #112]
+   163c:	mov	w8, #0x30                  	// #48
+   1640:	ldr	w9, [x0, #672]
+   1644:	stp	w10, w11, [sp, #120]
+   1648:	mov	w10, #0x31                  	// #49
+   164c:	ldr	w11, [x0, #676]
+   1650:	stp	w8, w9, [sp, #128]
+   1654:	mov	w8, #0x3f                  	// #63
+   1658:	ldr	w9, [x0, #680]
+   165c:	stp	w10, w11, [sp, #136]
+   1660:	mov	w10, #0x41                  	// #65
+   1664:	ldr	w11, [x0, #684]
+   1668:	stp	w8, w9, [sp, #144]
+   166c:	mov	w8, #0x45                  	// #69
+   1670:	ldr	w9, [x0, #688]
+   1674:	stp	w10, w11, [sp, #152]
+   1678:	stp	w8, w9, [sp, #160]
+   167c:	ldr	w21, [x23, x22]
+   1680:	cmp	w21, #0x49
+   1684:	b.cs	1980 <sc8960x_hw_init+0x420>  // b.hs, b.nlast
+   1688:	add	x8, x23, x22
+   168c:	add	x9, x19, x21, lsl #3
+   1690:	mov	w1, #0xffffffff            	// #-1
+   1694:	mov	x3, xzr
+   1698:	mov	w4, wzr
+   169c:	mov	w5, wzr
+   16a0:	ldr	w2, [x8, #4]
+   16a4:	ldr	x0, [x9, #24]
+   16a8:	bl	0 <regmap_field_update_bits_base>                       ; regmap_field_update_bits_base+0x0
+   16ac:	mov	w20, w0
+   16b0:	tbnz	w0, #31, 1824 <sc8960x_hw_init+0x2c4>
+   16b4:	cbnz	w20, 183c <sc8960x_hw_init+0x2dc>
+   16b8:	add	x22, x22, #0x8
+   16bc:	cmp	x22, #0x98
+   16c0:	b.ne	167c <sc8960x_hw_init+0x11c>  // b.any
+   16c4:	ldr	w8, [x19, #628]
+   16c8:	mov	w1, #0xffffffff            	// #-1
+   16cc:	ldr	x0, [x19, #128]
+   16d0:	mov	x3, xzr
+   16d4:	mov	w4, wzr
+   16d8:	mov	w5, wzr
+   16dc:	asr	w2, w8, #2
+   16e0:	bl	0 <regmap_field_update_bits_base>                       ; regmap_field_update_bits_base+0x0
+   16e4:	mov	w20, w0
+   16e8:	tbnz	w0, #31, 1858 <sc8960x_hw_init+0x2f8>
+   16ec:	ldr	w8, [x19, #628]
+   16f0:	mov	w1, #0xffffffff            	// #-1
+   16f4:	ldr	x0, [x19, #488]
+   16f8:	mov	x3, xzr
+   16fc:	mov	w4, wzr
+   1700:	mov	w5, wzr
+   1704:	and	w2, w8, #0x3
+   1708:	bl	0 <regmap_field_update_bits_base>                       ; regmap_field_update_bits_base+0x0
+   170c:	mov	w21, w0
+   1710:	tbnz	w0, #31, 1874 <sc8960x_hw_init+0x314>
+   1714:	orr	w20, w21, w20
+   1718:	cbnz	w20, 1894 <sc8960x_hw_init+0x334>
+   171c:	ldr	x0, [x19, #144]
+   1720:	mov	w1, #0xffffffff            	// #-1
+   1724:	mov	w2, #0x1                   	// #1
+   1728:	mov	x3, xzr
+   172c:	mov	w4, wzr
+   1730:	mov	w5, wzr
+   1734:	bl	0 <regmap_field_update_bits_base>                       ; regmap_field_update_bits_base+0x0
+   1738:	mov	w20, w0
+   173c:	tbnz	w0, #31, 18a4 <sc8960x_hw_init+0x344>
+   1740:	cbnz	w20, 18bc <sc8960x_hw_init+0x35c>
+   1744:	ldr	x0, [x19, #184]
+   1748:	mov	w1, #0xffffffff            	// #-1
+   174c:	mov	w2, #0x1                   	// #1
+   1750:	mov	x3, xzr
+   1754:	mov	w4, wzr
+   1758:	mov	w5, wzr
+   175c:	bl	0 <regmap_field_update_bits_base>                       ; regmap_field_update_bits_base+0x0
+   1760:	tbnz	w0, #31, 18cc <sc8960x_hw_init+0x36c>
+   1764:	ldr	w8, [x19, #664]
+   1768:	mov	w1, #0xffffffff            	// #-1
+   176c:	ldr	x0, [x19, #208]
+   1770:	mov	x3, xzr
+   1774:	mov	w4, wzr
+   1778:	mov	w5, wzr
+   177c:	ubfx	w2, w8, #1, #2
+   1780:	bl	0 <regmap_field_update_bits_base>                       ; regmap_field_update_bits_base+0x0
+   1784:	mov	w20, w0
+   1788:	tbnz	w0, #31, 18e8 <sc8960x_hw_init+0x388>
+   178c:	ldr	w8, [x19, #664]
+   1790:	mov	w1, #0xffffffff            	// #-1
+   1794:	ldr	x0, [x19, #512]
+   1798:	mov	x3, xzr
+   179c:	mov	w4, wzr
+   17a0:	mov	w5, wzr
+   17a4:	lsr	w9, w8, #2
+   17a8:	and	w2, w9, #0x2
+   17ac:	bfxil	w2, w8, #0, #1
+   17b0:	bl	0 <regmap_field_update_bits_base>                       ; regmap_field_update_bits_base+0x0
+   17b4:	mov	w21, w0
+   17b8:	tbnz	w0, #31, 1904 <sc8960x_hw_init+0x3a4>
+   17bc:	orr	w20, w21, w20
+   17c0:	cbnz	w20, 1924 <sc8960x_hw_init+0x3c4>
+   17c4:	ldr	x0, [x19, #16]
+   17c8:	add	x2, sp, #0xc
+   17cc:	mov	w1, #0x92                  	// #146
+   17d0:	str	wzr, [sp, #12]
+   17d4:	bl	0 <regmap_read>                                         ; regmap_read+0x0
+   17d8:	cbz	w0, 17e4 <sc8960x_hw_init+0x284>
+   17dc:	mov	x0, x19
+   17e0:	bl	0 <__cfi_check>                                         ; .text+0x1224
+   17e4:	ldr	x0, [x19, #16]
+   17e8:	mov	w1, #0x92                  	// #146
+   17ec:	mov	w2, #0x71                  	// #113
+   17f0:	bl	0 <regmap_write>                                        ; regmap_write+0x0
+   17f4:	mov	x0, x19
+   17f8:	bl	0 <__cfi_check>                                         ; .text+0x1224
+   17fc:	cbnz	w0, 196c <sc8960x_hw_init+0x40c>
+   1800:	mov	x0, x19
+   1804:	mov	w1, #0x1                   	// #1
+   1808:	bl	0 <__cfi_check>                                         ; .text+0x1c9
+   180c:	mov	w20, w0
+   1810:	cbz	w0, 1934 <sc8960x_hw_init+0x3d4>
+   1814:	adrp	x1, 0 <__cfi_check>                                   ; .rodata+0xe
+   1818:	ldr	x0, [x19]
+   181c:	add	x1, x1, #0x0                                           ; .rodata+0xe
+   1820:	b	1930 <sc8960x_hw_init+0x3d0>
+   1824:	adrp	x1, 0 <__cfi_check>                                   ; .rodata+0x1
+   1828:	ldr	x0, [x19]
+   182c:	add	x1, x1, #0x0                                           ; .rodata+0x1
+   1830:	mov	w2, w21
+   1834:	mov	w3, w20
+   1838:	bl	0 <_dev_err>                                            ; _dev_err+0x0
+   183c:	add	x8, sp, #0x10
+   1840:	adrp	x1, 0 <__cfi_check>
+   1844:	ldr	x0, [x19]
+   1848:	add	x1, x1, #0x0
+   184c:	ldr	w2, [x8, x22]
+   1850:	bl	0 <_dev_err>                                            ; _dev_err+0x0
+   1854:	b	1934 <sc8960x_hw_init+0x3d4>
+   1858:	adrp	x1, 0 <__cfi_check>                                   ; .rodata+0x1
+   185c:	ldr	x0, [x19]
+   1860:	add	x1, x1, #0x0                                           ; .rodata+0x1
+   1864:	mov	w2, #0xd                   	// #13
+   1868:	mov	w3, w20
+   186c:	bl	0 <_dev_err>                                            ; _dev_err+0x0
+   1870:	b	16ec <sc8960x_hw_init+0x18c>
+   1874:	adrp	x1, 0 <__cfi_check>                                   ; .rodata+0x1
+   1878:	ldr	x0, [x19]
+   187c:	add	x1, x1, #0x0                                           ; .rodata+0x1
+   1880:	mov	w2, #0x3a                  	// #58
+   1884:	mov	w3, w21
+   1888:	bl	0 <_dev_err>                                            ; _dev_err+0x0
+   188c:	orr	w20, w21, w20
+   1890:	cbz	w20, 171c <sc8960x_hw_init+0x1bc>
+   1894:	ldr	x0, [x19]
+   1898:	adrp	x1, 0 <__cfi_check>                                   ; .rodata+0x3ac
+   189c:	add	x1, x1, #0x0                                           ; .rodata+0x3ac
+   18a0:	b	1930 <sc8960x_hw_init+0x3d0>
+   18a4:	adrp	x1, 0 <__cfi_check>                                   ; .rodata+0x1
+   18a8:	ldr	x0, [x19]
+   18ac:	add	x1, x1, #0x0                                           ; .rodata+0x1
+   18b0:	mov	w2, #0xf                   	// #15
+   18b4:	mov	w3, w20
+   18b8:	bl	0 <_dev_err>                                            ; _dev_err+0x0
+   18bc:	ldr	x0, [x19]
+   18c0:	adrp	x1, 0 <__cfi_check>                                   ; .rodata+0x1
+   18c4:	add	x1, x1, #0x0                                           ; .rodata+0x1
+   18c8:	b	1930 <sc8960x_hw_init+0x3d0>
+   18cc:	adrp	x1, 0 <__cfi_check>                                   ; .rodata+0x1
+   18d0:	mov	w3, w0
+   18d4:	ldr	x0, [x19]
+   18d8:	add	x1, x1, #0x0                                           ; .rodata+0x1
+   18dc:	mov	w2, #0x14                  	// #20
+   18e0:	bl	0 <_dev_err>                                            ; _dev_err+0x0
+   18e4:	b	1764 <sc8960x_hw_init+0x204>
+   18e8:	adrp	x1, 0 <__cfi_check>                                   ; .rodata+0x1
+   18ec:	ldr	x0, [x19]
+   18f0:	add	x1, x1, #0x0                                           ; .rodata+0x1
+   18f4:	mov	w2, #0x17                  	// #23
+   18f8:	mov	w3, w20
+   18fc:	bl	0 <_dev_err>                                            ; _dev_err+0x0
+   1900:	b	178c <sc8960x_hw_init+0x22c>
+   1904:	adrp	x1, 0 <__cfi_check>                                   ; .rodata+0x1
+   1908:	ldr	x0, [x19]
+   190c:	add	x1, x1, #0x0                                           ; .rodata+0x1
+   1910:	mov	w2, #0x3d                  	// #61
+   1914:	mov	w3, w21
+   1918:	bl	0 <_dev_err>                                            ; _dev_err+0x0
+   191c:	orr	w20, w21, w20
+   1920:	cbz	w20, 17c4 <sc8960x_hw_init+0x264>
+   1924:	ldr	x0, [x19]
+   1928:	adrp	x1, 0 <__cfi_check>                                   ; .rodata+0x3ba
+   192c:	add	x1, x1, #0x0                                           ; .rodata+0x3ba
+   1930:	bl	0 <_dev_err>                                            ; _dev_err+0x0
+   1934:	mrs	x8, sp_el0
+   1938:	ldr	x8, [x8, #1504]
+   193c:	ldur	x9, [x29, #-8]
+   1940:	cmp	x8, x9
+   1944:	b.ne	1984 <sc8960x_hw_init+0x424>  // b.any
+   1948:	mov	w0, w20
+   194c:	ldr	x23, [sp, #192]
+   1950:	ldp	x20, x19, [sp, #224]
+   1954:	ldp	x22, x21, [sp, #208]
+   1958:	ldp	x29, x30, [sp, #176]
+   195c:	ldr	x30, [x18, #-8]!
+   1960:	add	sp, sp, #0xf0
+   1964:	autiasp
+   1968:	ret
+   196c:	adrp	x1, 0 <__cfi_check>
+   1970:	ldr	x0, [x19]
+   1974:	add	x1, x1, #0x0
+   1978:	bl	0 <_dev_err>                                            ; _dev_err+0x0
+   197c:	b	1800 <sc8960x_hw_init+0x2a0>
+   1980:	brk	#0x5512
+   1984:	bl	0 <__stack_chk_fail>                                    ; __stack_chk_fail+0x0
+   

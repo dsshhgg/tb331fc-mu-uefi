@@ -1,0 +1,52 @@
+### sc8960x_enable: 51 instructions
+   457c:	paciasp
+   4580:	sub	sp, sp, #0x30
+   4584:	str	x30, [x18], #8
+   4588:	stp	x29, x30, [sp, #16]
+   458c:	add	x29, sp, #0x10
+   4590:	stp	x20, x19, [sp, #32]
+   4594:	mrs	x8, sp_el0
+   4598:	and	w20, w1, #0x1
+   459c:	ldr	x8, [x8, #1504]
+   45a0:	mov	x19, x0
+   45a4:	str	x8, [sp, #8]
+   45a8:	str	w20, [sp, #4]
+   45ac:	bl	0 <__cfi_check>                                         ; .text+0x1224
+   45b0:	ldr	x0, [x19, #584]
+   45b4:	mov	w1, #0xffffffff            	// #-1
+   45b8:	mov	w2, w20
+   45bc:	mov	x3, xzr
+   45c0:	mov	w4, wzr
+   45c4:	mov	w5, wzr
+   45c8:	bl	0 <regmap_field_update_bits_base>                       ; regmap_field_update_bits_base+0x0
+   45cc:	tbz	w0, #31, 45e8 <sc8960x_enable_hvdcp+0x6c>
+   45d0:	adrp	x1, 0 <__cfi_check>                                   ; .rodata+0x1
+   45d4:	mov	w3, w0
+   45d8:	ldr	x0, [x19]
+   45dc:	add	x1, x1, #0x0                                           ; .rodata+0x1
+   45e0:	mov	w2, #0x46                  	// #70
+   45e4:	bl	0 <_dev_err>                                            ; _dev_err+0x0
+   45e8:	ldr	x0, [x19, #16]
+   45ec:	add	x2, sp, #0x4
+   45f0:	mov	w1, #0x81                  	// #129
+   45f4:	bl	0 <regmap_read>                                         ; regmap_read+0x0
+   45f8:	adrp	x1, 0 <__cfi_check>                                   ; .rodata+0x435
+   45fc:	ldr	x0, [x19]
+   4600:	ldr	w2, [sp, #4]
+   4604:	add	x1, x1, #0x0                                           ; .rodata+0x435
+   4608:	bl	0 <_dev_err>                                            ; _dev_err+0x0
+   460c:	mov	x0, x19
+   4610:	bl	0 <__cfi_check>                                         ; .text+0x1224
+   4614:	mrs	x8, sp_el0
+   4618:	ldr	x8, [x8, #1504]
+   461c:	ldr	x9, [sp, #8]
+   4620:	cmp	x8, x9
+   4624:	b.ne	4640 <sc8960x_enable_hvdcp+0xc4>  // b.any
+   4628:	ldp	x20, x19, [sp, #32]
+   462c:	ldp	x29, x30, [sp, #16]
+   4630:	ldr	x30, [x18, #-8]!
+   4634:	add	sp, sp, #0x30
+   4638:	autiasp
+   463c:	ret
+   4640:	bl	0 <__stack_chk_fail>                                    ; __stack_chk_fail+0x0
+   
