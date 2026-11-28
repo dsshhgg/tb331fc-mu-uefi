@@ -1,5 +1,5 @@
 # SHA-256 of files published in this repository (sha256sum format).
-# Generated 2026-11-28 from the release worktree.
+# Line endings are LF as stored by git; hashes are of the committed bytes.
 b04b797ee6f27afeb3dd643e5ee419a44caf20b51ffc4d0056f59cdd3079e5f8  .gitignore
 26f7319a12e4056a339cca31de68477f5defc065b2489a494393bcaad90eb77b  README.md
 6eda52b7886ee3a250dd4a7fa70f7a2e3c61367a41ba941727d4e48da2048ea9  address-probe.S
@@ -13,10 +13,10 @@ e318e8fa0268c8dd68f4e74c87bd99facf14c1c4b19901d68526bc15221d3a7f  docs/INPUTS.md
 47100d310a12a9b13c57fcd001851e14d28b27c0bebb4f785c992043c4e7541b  docs/UEFI-STATUS.md
 0ae5e6e27ea0659aec25b60b623aa18bf719cd3f472b30f6b12d0d0101356379  docs/WINDOW.md
 872cd4a996781b894ad9c746baa15844bc5d670c0452344cd70b7daa7bdbee2b  handoff/README.md
-60a7e2ef53618fc3e95fd75c34bef3adc9d964dcaac1588ae7b213b00eab01a9  handoff/build.py
+23d20e8f51a33bc5274c03b3c558eec7b05f47a2eb3561ad59065ec4100f26ac  handoff/build.py
 289c52ba1f449f62dee9e4f1ec8865681deed5b1678ebed6fcc63afd52b088e5  handoff/handoff.S
 5f80f365660669f7e92759c3fd3e2c09ec9a1187383a9b302c951f6a4676c9c1  handoff/pattern.svg
-13726164d670d39441c222ab49becfe4b57377be0a98c0ad31d834392ac24c5d  handoff/verify.py
+0ae117243d3503cf351ec8041f9eb6d3a07b24a016edc3c70136d52d3169d2ab  handoff/verify.py
 a492cc78fcd46d5d04fc7488e141bdc30916e2219bf314206fb2cd110d234744  stock-v4-mu/README.md
 194f93f808ee17e29e075d199bdf1563ab3d792cff4e748e3e666b1d25baf373  stock-v4-mu/loader-return.S
 
