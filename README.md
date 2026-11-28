@@ -1,12 +1,18 @@
 # TB331FC Mu UEFI bring-up
 
-This repository contains an **early-boot diagnostic**, not a bootable Mu UEFI or Windows release. The address probe reads the AArch64 handoff registers, displays encoded values through the existing splash buffer, and returns to the original Linux entry. It neither embeds nor executes a Mu firmware volume.
+This repository contains **research sources and diagnostics**, not a bootable Mu UEFI or Windows release. The historical `layout-return` carrier is documented but not distributed. The address probe reads the AArch64 handoff registers, displays encoded values through the existing splash buffer, and returns to the original Linux entry. It neither embeds nor executes a Mu firmware volume.
 
 ## 接手资料 / Handoff
 
 - [接手指南](docs/HANDOFF.md)：复现入口、下一轮验收与回滚边界。
 - [实测记录](docs/EVIDENCE.md)：已证行为、镜像哈希、未解码限制。
 - [装载窗口](docs/WINDOW.md)：ABL 预算的条件算例与待验证假设。
+- [构建输入与宽条草稿](docs/INPUTS.md)：可复现输入、源码状态和待验证项。
+- [交接探针 main/control](handoff/README.md)：已实测源码、离线构建和独立整图校验。
+- [可返回 FD 源校验草案](stock-v4-mu/README.md)：只读源 CRC，不复制 FD、不跳 SEC。
+- [UEFI 阶段状态](docs/UEFI-STATUS.md)与[验证计划](docs/TEST-PLAN.md)：实测边界、未证项、分阶段验收与回滚。
+- [二进制资产说明](docs/BINARIES.md)：历史 v14 镜像与 FD 的哈希、一致性核验，以及本轮**不分发**的原因。
+- [SHA256SUMS.txt](SHA256SUMS.txt)：本仓库已发布文件与未分发二进制的全量哈希清单。
 
 ## Device evidence
 

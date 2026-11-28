@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 400" role="img" aria-label="Framebuffer palette and approximate timing for A and B">
+<rect width="850" height="400" fill="#151826"/>
+<g fill="#f3f5ff" font-family="sans-serif">
+ <text x="28" y="38" font-size="25" font-weight="bold">Stock handoff: expected framebuffer pattern</text>
+ <text x="28" y="67" font-size="15">Byte-order schematic, not a device screenshot. Panel orientation/stride can vary.</text>
+ <text x="28" y="107" font-size="17">A · ~2 s on main, ~4 s on control</text>
+ <rect x="28" y="124" width="12" height="38" fill="#ffffff"/><rect x="40" y="124" width="670" height="38" fill="#ff00ff"/>
+ <text x="28" y="196" font-size="17">B · Main only, ~2 s. This example is EL2 / M=0 / C=1 (BGRA).</text>
+ <g stroke="#81899d" stroke-width="1.5">
+  <path fill="#fff" d="M28 213h84v45H28z M364 213h84v45h-84z"/>
+  <path fill="#404040" d="M112 213h84v45h-84z M448 213h84v45h-84z"/>
+  <path fill="#000" d="M196 213h84v45h-84z M532 213h84v45h-84z"/>
+  <path fill="#ff8000" d="M280 213h84v45h-84z M616 213h84v45h-84z"/>
+ </g>
+ <g font-size="14" text-anchor="middle"><text x="70" y="280">EL</text><text x="154" y="280">M</text><text x="238" y="280">separator</text><text x="322" y="280">C</text><text x="535" y="280">repeat 15 times over 15 MiB</text></g>
+ <text x="28" y="319" font-size="15">EL1 green · EL2 white · EL3 cyan/yellow · Unknown red/blue + medium gray bits</text>
+ <text x="28" y="348" font-size="15">M or C off: dark gray · M on: magenta · C on: orange/sky blue</text>
+ <text x="28" y="377" font-size="15">Witness order: A → complete repeating B → stock Recovery (control: A → Recovery)</text>
+</g></svg>
