@@ -13,6 +13,7 @@ Qualcomm/OEM firmware blobs are redistributed.
 | `woa-research/` | Windows-on-ARM feasibility notes for this SoC |
 | `orangefox-research/` | OrangeFox / custom recovery feasibility and the UEFI boot-option registration path |
 | `display-90hz/` | Panel timing and refresh-rate research |
+| `woa-win-install/` | Windows 11 ARM64 install path on this device: the three verified hard constraints (ESP FAT sector size, dead diskpart in the trimmed PE, DISM-vs-wimlib for ARM64 WIMs), the offline pre-applied image recipe and its scripts |
 | `v8-public-handoff/` | Curated file list, provenance and licence audit for the `tb331fcPkg` sources |
 | `../skill/` | The packaged bring-up skill: tool script, hardware map, six verified pitfalls, `Boot-Manager.patch` |
 

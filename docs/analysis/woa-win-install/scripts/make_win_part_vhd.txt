@@ -1,0 +1,15 @@
+rem Create a 20 GiB fixed VHD with one 1 MiB aligned NTFS partition and mount it at W:.
+rem The fixed VHD is a raw disk image with a 512 byte footer, so
+rem   dd if=win11.vhd bs=1M skip=1 count=20479
+rem yields exactly the NTFS partition to write into the tablet partition.
+rem Adjust the two paths before running:
+rem   E:\rom\work\woa\win-build\_work\win11.vhd
+
+create vdisk file="E:\rom\work\woa\win-build\_work\win11.vhd" maximum=20480 type=fixed
+select vdisk file="E:\rom\work\woa\win-build\_work\win11.vhd"
+attach vdisk
+create partition primary
+format fs=ntfs quick label=WINDOWS
+assign letter=W
+list volume
+exit
